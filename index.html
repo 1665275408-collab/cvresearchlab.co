@@ -199,6 +199,9 @@
   .mail:hover{color:var(--klein)}
   .copy-btn{font-family:var(--sans);font-size:14.5px;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--ink);padding:12px 20px;cursor:pointer}
   .copy-btn:hover{border-color:var(--klein);color:var(--klein)}
+  .profiles{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:30px;font-size:16px}
+  .profiles .plabel{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .profiles a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 
   footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .foot{display:flex;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;font-size:14px;color:var(--muted);align-items:center}
@@ -630,6 +633,10 @@
       <a class="mail" href="mailto:xuanpu@cvresearchlab.co">xuanpu@cvresearchlab.co</a>
       <button class="copy-btn" id="copyBtn" type="button">Copy email</button>
     </div>
+    <div class="profiles">
+      <span class="plabel">GitHub</span>
+      <a class="lnk" href="https://github.com/1665275408-collab" target="_blank" rel="noopener noreferrer">github.com/1665275408-collab</a>
+    </div>
   </div>
 </section>
 
@@ -647,6 +654,7 @@
       <a href="#people">People</a>
       <a href="#news">News</a>
       <a href="#contact">Contact</a>
+      <a href="https://github.com/1665275408-collab" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>
     <span class="mono">CV Research Lab · Independent research lab · cvresearchlab.co</span>
   </div>
