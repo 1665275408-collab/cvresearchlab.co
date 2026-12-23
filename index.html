@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="description" content="CV Research Lab — independent research in computer vision and machine learning. Founded by Xuanpu Zhang." />
-<link rel="icon" href="data:," />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23faf8f3'/%3E%3Ccircle cx='22' cy='24' r='7' fill='%23002fa7'/%3E%3Ccircle cx='34' cy='18' r='5' fill='%23002fa7'/%3E%3Ccircle cx='44' cy='34' r='7' fill='%23b96f0d'/%3E%3Ccircle cx='28' cy='44' r='6' fill='%230b7263'/%3E%3Ccircle cx='46' cy='48' r='4' fill='%230b7263'/%3E%3C/svg%3E" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="CV Research Lab" />
+<meta property="og:title" content="CV Research Lab — Seeing structure in many views" />
+<meta property="og:description" content="Independent research in computer vision and machine learning: multi-view learning, source-free domain adaptation, and reliable ML. Founded by Xuanpu Zhang." />
+<meta property="og:url" content="https://www.cvresearchlab.co/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="CV Research Lab" />
+<meta name="twitter:description" content="Independent research in computer vision and machine learning. Founded by Xuanpu Zhang." />
 <title>CV Research Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -285,6 +293,194 @@
   .foot nav a{text-decoration:none;padding:10px 11px;min-height:44px;display:inline-flex;align-items:center;transition:color .2s}
   .foot nav a:hover{color:var(--klein)}
   .foot .mono{font-family:var(--mono);font-size:12px}
+
+  /* ===== v6 upgrades ===== */
+  .hero{background-image:radial-gradient(rgba(0,47,167,.10) 1px,transparent 1.4px);background-size:34px 34px}
+  .hero::before{content:"";position:absolute;inset:-20% -60%;z-index:1;pointer-events:none;
+    background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.5) 50%,rgba(0,47,167,.06) 54%,transparent 62%);
+    transform:translateX(-55%);animation:sweep 9s var(--ease) infinite}
+  @keyframes sweep{0%,55%{transform:translateX(-55%)}90%,100%{transform:translateX(55%)}}
+  .hero-sub,.hero-cta,.hero-stats{animation:fadeUp 1s var(--ease) both}
+  .hero-sub{animation-delay:.35s}.hero-cta{animation-delay:.5s}.hero-stats{animation-delay:.65s}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .hero-stats{display:flex;gap:0;margin-top:46px;max-width:640px;border-top:1px solid var(--line)}
+  .hstat{flex:1;padding:16px 18px 2px 0}
+  .hstat+.hstat{border-left:1px solid var(--line);padding-left:18px}
+  .hstat .n{font-family:var(--serif);font-style:italic;font-size:clamp(34px,4vw,48px);line-height:1;color:var(--klein);display:block}
+  .hstat .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);display:block;margin-top:8px;line-height:1.5}
+  @media(max-width:720px){.hero-stats{margin-top:34px}.hstat{padding-right:10px}.hstat+.hstat{padding-left:12px}.hero-foot{margin-top:40px}}
+
+  /* marquee */
+  .marquee{overflow:hidden;border-bottom:1px solid var(--line);background:var(--paper);padding:16px 0}
+  .marquee-track{display:flex;width:max-content;animation:mq 34s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-track span{font-family:var(--serif);font-style:italic;font-size:21px;letter-spacing:-.01em;white-space:nowrap;padding-right:14px;color:var(--ink)}
+  .marquee-track b{color:var(--klein);font-weight:400;padding-right:14px}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  /* multi-level nav */
+  .nav-item{position:relative}
+  .nav-btn{font-family:var(--sans);font-size:14px;color:var(--muted);background:none;border:none;cursor:pointer;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;gap:6px;transition:color .2s}
+  .nav-btn .car{font-size:10px;transition:transform .3s var(--ease);color:var(--klein)}
+  .nav-item:hover .nav-btn,.nav-item:focus-within .nav-btn,.nav-item.open .nav-btn{color:var(--klein)}
+  .nav-item:hover .car,.nav-item.open .car{transform:rotate(180deg)}
+  .dropdown{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,0);min-width:272px;background:var(--paper);
+    border:1px solid var(--line);box-shadow:0 30px 60px -24px rgba(19,18,16,.28);padding:10px;display:none;z-index:55}
+  @keyframes dropIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+  .dropdown::before{content:"";position:absolute;top:-11px;left:0;right:0;height:11px}
+  .nav-item:hover .dropdown,.nav-item:focus-within .dropdown,.nav-item.open .dropdown{display:block;animation:dropIn .28s var(--ease)}
+  .dropdown a{display:flex;align-items:baseline;gap:12px;text-decoration:none;padding:11px 12px;min-height:44px;transition:background .2s}
+  .dropdown a:hover,.dropdown a:focus-visible{background:var(--klein-soft)}
+  .dropdown a .no{font-family:var(--mono);font-size:11px;color:var(--klein);letter-spacing:.08em;flex:none}
+  .dropdown a .t{font-weight:600;font-size:14.5px;letter-spacing:-.01em;display:block}
+  .dropdown a .d{font-size:12.5px;color:var(--muted);display:block;margin-top:1px}
+  .burger{display:none;font-family:var(--sans);font-size:14px;font-weight:600;background:none;border:1px solid var(--ink);
+    padding:10px 16px;min-height:44px;cursor:pointer;align-items:center;gap:9px;color:var(--ink)}
+  .burger .lines{display:inline-flex;flex-direction:column;gap:4px}
+  .burger .lines i{display:block;width:16px;height:2px;background:var(--klein);transition:transform .3s var(--ease),opacity .2s}
+  .burger[aria-expanded=true] .lines i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .burger[aria-expanded=true] .lines i:nth-child(2){opacity:0}
+  .burger[aria-expanded=true] .lines i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .mobile-menu{display:none}
+  @media(max-width:900px){
+    .nav-links{display:none}
+    .burger{display:inline-flex}
+    .mobile-menu{position:fixed;top:64px;left:0;right:0;bottom:0;z-index:49;background:var(--bg);
+      overflow-y:auto;padding:14px 20px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .mobile-menu.open{display:block;animation:mmIn .3s var(--ease)}
+    @keyframes mmIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+    .mm-group{border-bottom:1px solid var(--line)}
+    .mm-head{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:none;cursor:pointer;
+      font-family:var(--serif);font-size:27px;font-weight:500;letter-spacing:-.015em;color:var(--ink);padding:18px 2px;min-height:44px;text-align:left}
+    .mm-head .car{font-family:var(--sans);font-size:14px;color:var(--klein);transition:transform .3s var(--ease)}
+    .mm-group.open .mm-head .car{transform:rotate(180deg)}
+    .mm-sub{display:none}
+    .mm-group.open .mm-sub{display:block;animation:mmIn .35s var(--ease)}
+    .mm-sub a{display:flex;gap:12px;align-items:baseline;text-decoration:none;padding:12px 2px 12px 16px;min-height:44px;color:var(--ink)}
+    .mm-sub a .no{font-family:var(--mono);font-size:11px;color:var(--klein)}
+    .mm-sub a .t{font-weight:600;font-size:16px}
+    .mm-sub a .d{display:block;font-size:13px;color:var(--muted);font-weight:400}
+    .mm-direct{display:flex;justify-content:space-between;align-items:center;text-decoration:none;font-family:var(--serif);
+      font-size:27px;font-weight:500;letter-spacing:-.015em;color:var(--ink);padding:18px 2px;border-bottom:1px solid var(--line);min-height:44px}
+    .mm-direct .arr{font-family:var(--sans);font-size:16px;color:var(--klein)}
+    .mm-cta{display:block;text-align:center;background:var(--klein);color:#fff;text-decoration:none;font-weight:600;
+      padding:16px;margin-top:26px;min-height:44px}
+  }
+  [id^="dir-"],[id^="proj-"]{scroll-margin-top:88px}
+
+  /* demo presets + verdict */
+  .presets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
+  .presets button{font-family:var(--sans);text-align:left;background:var(--paper);border:1px solid var(--line);
+    padding:13px 15px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s var(--ease);min-height:44px}
+  .presets button:hover{border-color:var(--klein);transform:translateY(-2px)}
+  .presets button[aria-pressed=true]{border-color:var(--klein);background:var(--klein-soft)}
+  .presets .pt{font-weight:650;font-size:14.5px;display:block;letter-spacing:-.01em}
+  .presets .pd{font-family:var(--mono);font-size:11px;color:var(--muted);display:block;margin-top:3px;letter-spacing:.03em}
+  .verdict{margin-top:22px;border:1px solid var(--klein);background:var(--klein-soft);padding:18px 20px;font-size:15.5px;line-height:1.55}
+  .verdict .vk{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--klein);display:block;margin-bottom:7px}
+  .verdict strong{color:var(--klein-d)}
+
+  /* project tags + animated motifs */
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .tags span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;border:1px solid var(--line);background:var(--paper);
+    color:var(--muted);padding:6px 11px;transition:border-color .2s,color .2s}
+  .tags span:hover{border-color:var(--klein);color:var(--klein)}
+  .motif svg circle{transform-box:fill-box;transform-origin:center;animation:dotPulse 3.6s ease-in-out infinite}
+  .motif svg circle:nth-child(odd){animation-delay:1.2s}
+  @keyframes dotPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+
+  /* evidence chain */
+  .chain{display:flex;align-items:stretch;gap:0;margin:6px 0 54px;flex-wrap:wrap}
+  .chain-node{flex:1 1 120px;border:1px solid var(--line);background:var(--paper);padding:20px 16px;position:relative;text-align:left}
+  .chain-node+.chain-node{margin-left:26px}
+  .chain-node+.chain-node::before{content:"→";position:absolute;left:-23px;top:50%;transform:translateY(-50%);
+    color:var(--klein);font-size:17px;opacity:0;transition:opacity .5s var(--ease)}
+  .chain.in .chain-node+.chain-node::before{opacity:1}
+  .chain-node .cn{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--klein);display:block}
+  .chain-node .ct{font-family:var(--serif);font-size:21px;font-weight:500;letter-spacing:-.01em;display:block;margin-top:7px;line-height:1.15}
+  .chain-node .cd{font-size:12.5px;color:var(--muted);display:block;margin-top:6px;line-height:1.45}
+  .chain-node.final{background:var(--klein);border-color:var(--klein);color:#fff}
+  .chain-node.final .cn{color:var(--klein-lt)}
+  .chain-node.final .cd{color:#cfdcff}
+  @media(max-width:900px){
+    .chain{flex-direction:column}
+    .chain-node+.chain-node{margin-left:0;margin-top:26px}
+    .chain-node+.chain-node::before{left:22px;top:-24px;transform:rotate(90deg)}
+  }
+
+  /* goals animated bar */
+  .goal{position:relative}
+  .goal::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--klein-lt);
+    transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s var(--ease) .25s}
+  .goal.in::after{transform:scaleX(1)}
+  .dark h2{font-size:clamp(40px,6vw,74px)}
+
+
+  /* ===== rich showcase ===== */
+  .atlas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  @media(max-width:1020px){.atlas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.atlas{grid-template-columns:minmax(0,1fr)}}
+  .topic{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 26px 26px;position:relative;transition:background .35s}
+  .topic:hover{background:var(--paper)}
+  .topic .tn{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--klein)}
+  .topic h3{font-family:var(--serif);font-weight:500;font-size:25px;letter-spacing:-.015em;line-height:1.15;margin:14px 0 0}
+  .topic p{color:var(--muted);font-size:14.5px;margin:12px 0 0;line-height:1.55}
+  .topic .tq{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:15.5px;margin-top:16px;line-height:1.4}
+  .topic .tags{margin-top:18px}
+  .topic .tags span{font-size:10.5px;padding:5px 9px;background:transparent}
+
+  .paper{display:grid;grid-template-columns:110px minmax(0,1.2fr) minmax(0,1fr);gap:36px;padding:30px 14px;border-top:1px solid var(--line);transition:background .35s;align-items:start}
+  .paper:last-of-type{border-bottom:1px solid var(--line)}
+  .paper:hover{background:var(--paper)}
+  @media(max-width:820px){.paper{grid-template-columns:minmax(0,1fr);gap:8px;padding:26px 10px}}
+  .paper .yr{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--klein);line-height:1}
+  .paper .yr small{display:block;font-family:var(--mono);font-style:normal;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:8px}
+  .paper h3{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:-.015em;line-height:1.22;margin:0}
+  .paper .short{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--klein);margin-bottom:9px;display:block}
+  .paper p{color:var(--muted);margin:0;font-size:15.5px}
+  .paper p strong{color:var(--ink);font-weight:600}
+
+  .toolbox{margin-top:64px;border:1px solid var(--line);background:var(--paper);padding:34px}
+  @media(max-width:640px){.toolbox{padding:24px 20px}}
+  .toolbox h3{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--klein);margin:0 0 20px}
+  .tools{display:flex;flex-wrap:wrap;gap:9px}
+  .tools span{font-size:14.5px;font-weight:550;border:1px solid var(--line);padding:9px 15px;transition:border-color .2s,color .2s,transform .2s var(--ease);background:var(--bg)}
+  .tools span:hover{border-color:var(--klein);color:var(--klein);transform:translateY(-2px)}
+  .tools span.hot{background:var(--klein);border-color:var(--klein);color:#fff}
+
+  .bench{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+  @media(max-width:820px){.bench{grid-template-columns:minmax(0,1fr)}}
+  .brow{padding:26px 0;border-top:1px solid var(--line)}
+  .brow .bhead{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+  .brow h3{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:-.015em;margin:0}
+  .brow .btag{font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--klein);border:1px solid var(--klein);padding:3px 9px;white-space:nowrap}
+  .brow p{color:var(--muted);font-size:15px;margin:10px 0 0}
+  .brow p strong{color:var(--ink);font-weight:600}
+
+  .faq details{border-top:1px solid var(--line)}
+  .faq details:last-of-type{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;
+    font-family:var(--serif);font-size:clamp(21px,2.6vw,27px);font-weight:500;letter-spacing:-.015em;padding:26px 6px;min-height:44px;transition:color .2s}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:hover{color:var(--klein)}
+  .faq summary .pm{font-family:var(--sans);color:var(--klein);font-size:22px;flex:none;transition:transform .35s var(--ease)}
+  .faq details[open ] summary .pm{transform:rotate(45deg)}
+  .faq .fa{color:var(--muted);max-width:46em;margin:0;padding:0 6px 30px;font-size:16.5px}
+  .faq .fa strong{color:var(--ink);font-weight:600}
+
+  .gloss{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px;margin-top:10px}
+  @media(max-width:1020px){.gloss{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.gloss{grid-template-columns:minmax(0,1fr)}}
+  .gterm{padding:24px 0;border-top:1px solid var(--line)}
+  .gterm dt{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--klein);text-transform:uppercase}
+  .gterm dd{margin:9px 0 0;color:var(--muted);font-size:14.5px;line-height:1.55}
+
+  /* back to top */
+  .to-top{position:fixed;right:20px;z-index:48;width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);
+    background:var(--paper);color:var(--klein);font-size:18px;cursor:pointer;display:none;transition:border-color .2s;
+    bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .to-top.show{display:block;animation:mmIn .3s var(--ease)}
+  .to-top:hover{border-color:var(--klein)}
 </style>
 </head>
 <body>
@@ -298,16 +494,83 @@
       <small>cvresearchlab.co</small>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="#research" data-spy="research">Research</a>
-      <a href="#projects" data-spy="projects">Projects</a>
+      <div class="nav-item">
+        <button class="nav-btn" type="button" aria-haspopup="true" aria-expanded="false">Research <span class="car" aria-hidden="true">▾</span></button>
+        <div class="dropdown" role="menu">
+          <a href="#dir-multiview"><span class="no">01</span><span><span class="t">Multi-view Learning</span><span class="d">Unsupervised clustering across views</span></span></a>
+          <a href="#dir-domain"><span class="no">02</span><span><span class="t">Domain Adaptation</span><span class="d">Source-free, vision–language models</span></span></a>
+          <a href="#dir-reliable"><span class="no">03</span><span><span class="t">Reliable ML</span><span class="d">Trustworthy, reproducible conclusions</span></span></a>
+          <a href="#topics"><span class="no">A</span><span><span class="t">Research Atlas</span><span class="d">Eight topics, mapped</span></span></a>
+          <a href="#literature"><span class="no">B</span><span><span class="t">Literature Map</span><span class="d">Foundations we build on</span></span></a>
+          <a href="#benchmarks"><span class="no">C</span><span><span class="t">Benchmarks</span><span class="d">The evaluation landscape</span></span></a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-btn" type="button" aria-haspopup="true" aria-expanded="false">Projects <span class="car" aria-hidden="true">▾</span></button>
+        <div class="dropdown" role="menu">
+          <a href="#proj-chase"><span class="no">P1</span><span><span class="t">CHASE</span><span class="d">Multi-view clustering</span></span></a>
+          <a href="#proj-keepclip"><span class="no">P2</span><span><span class="t">KeepCLIP</span><span class="d">Source-free domain adaptation</span></span></a>
+          <a href="#publications"><span class="no">→</span><span><span class="t">Publications</span><span class="d">Papers, code &amp; project pages</span></span></a>
+        </div>
+      </div>
       <a href="#demo" data-spy="demo">Demo</a>
-      <a href="#evidence" data-spy="evidence">Evidence</a>
-      <a href="#challenges" data-spy="challenges">Challenges</a>
-      <a href="#people" data-spy="people">People</a>
+      <div class="nav-item">
+        <button class="nav-btn" type="button" aria-haspopup="true" aria-expanded="false">Lab <span class="car" aria-hidden="true">▾</span></button>
+        <div class="dropdown" role="menu">
+          <a href="#evidence"><span class="no">04</span><span><span class="t">Evidence</span><span class="d">Standards you can check</span></span></a>
+          <a href="#challenges"><span class="no">05</span><span><span class="t">Open Challenges</span><span class="d">Autonomous scientific validation</span></span></a>
+          <a href="#infrastructure"><span class="no">06</span><span><span class="t">Infrastructure</span><span class="d">How the lab works</span></span></a>
+          <a href="#people"><span class="no">08</span><span><span class="t">People</span><span class="d">The researcher</span></span></a>
+          <a href="#news"><span class="no">09</span><span><span class="t">News</span><span class="d">Lab notes</span></span></a>
+          <a href="#faq"><span class="no">?</span><span><span class="t">FAQ</span><span class="d">Questions, answered plainly</span></span></a>
+          <a href="#glossary"><span class="no">§</span><span><span class="t">Glossary</span><span class="d">ACC, NMI, ARI &amp; friends</span></span></a>
+          <a href="#contact"><span class="no">10</span><span><span class="t">Contact</span><span class="d">Write to the lab</span></span></a>
+        </div>
+      </div>
       <a class="cta" href="#contact">Contact</a>
     </nav>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+      Menu <span class="lines" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
   </div>
 </header>
+
+<div class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+  <div class="mm-group">
+    <button class="mm-head" type="button" aria-expanded="false">Research <span class="car" aria-hidden="true">▾</span></button>
+    <div class="mm-sub">
+      <a href="#dir-multiview"><span class="no">01</span><span><span class="t">Multi-view Learning</span><span class="d">Unsupervised clustering across views</span></span></a>
+      <a href="#dir-domain"><span class="no">02</span><span><span class="t">Domain Adaptation</span><span class="d">Source-free, vision–language models</span></span></a>
+      <a href="#dir-reliable"><span class="no">03</span><span><span class="t">Reliable ML</span><span class="d">Trustworthy, reproducible conclusions</span></span></a>
+      <a href="#topics"><span class="no">A</span><span><span class="t">Research Atlas</span><span class="d">Eight topics, mapped</span></span></a>
+      <a href="#literature"><span class="no">B</span><span><span class="t">Literature Map</span><span class="d">Foundations we build on</span></span></a>
+      <a href="#benchmarks"><span class="no">C</span><span><span class="t">Benchmarks</span><span class="d">The evaluation landscape</span></span></a>
+    </div>
+  </div>
+  <div class="mm-group">
+    <button class="mm-head" type="button" aria-expanded="false">Projects <span class="car" aria-hidden="true">▾</span></button>
+    <div class="mm-sub">
+      <a href="#proj-chase"><span class="no">P1</span><span><span class="t">CHASE</span><span class="d">Multi-view clustering</span></span></a>
+      <a href="#proj-keepclip"><span class="no">P2</span><span><span class="t">KeepCLIP</span><span class="d">Source-free domain adaptation</span></span></a>
+      <a href="#publications"><span class="no">→</span><span><span class="t">Publications</span><span class="d">Papers, code &amp; project pages</span></span></a>
+    </div>
+  </div>
+  <a class="mm-direct" href="#demo">Demo <span class="arr" aria-hidden="true">→</span></a>
+  <div class="mm-group">
+    <button class="mm-head" type="button" aria-expanded="false">Lab <span class="car" aria-hidden="true">▾</span></button>
+    <div class="mm-sub">
+      <a href="#evidence"><span class="no">04</span><span><span class="t">Evidence</span><span class="d">Standards you can check</span></span></a>
+      <a href="#challenges"><span class="no">05</span><span><span class="t">Open Challenges</span><span class="d">Autonomous scientific validation</span></span></a>
+      <a href="#infrastructure"><span class="no">06</span><span><span class="t">Infrastructure</span><span class="d">How the lab works</span></span></a>
+      <a href="#people"><span class="no">08</span><span><span class="t">People</span><span class="d">The researcher</span></span></a>
+      <a href="#news"><span class="no">09</span><span><span class="t">News</span><span class="d">Lab notes</span></span></a>
+      <a href="#faq"><span class="no">?</span><span><span class="t">FAQ</span><span class="d">Questions, answered plainly</span></span></a>
+      <a href="#glossary"><span class="no">§</span><span><span class="t">Glossary</span><span class="d">ACC, NMI, ARI &amp; friends</span></span></a>
+      <a href="#contact"><span class="no">10</span><span><span class="t">Contact</span><span class="d">Write to the lab</span></span></a>
+    </div>
+  </div>
+  <a class="mm-cta" href="#contact">Contact the lab</a>
+</div>
 
 <!-- ================= HERO ================= -->
 <div class="hero" id="top">
@@ -320,6 +583,11 @@
     <div class="hero-cta">
       <a class="btn btn-solid" href="#demo">Try the clustering demo <span class="arr" aria-hidden="true">→</span></a>
       <a class="btn btn-ghost" href="#research">Research directions</a>
+    </div>
+    <div class="hero-stats" aria-label="Lab at a glance">
+      <div class="hstat"><span class="n" data-count="3">3</span><span class="l">Research<br/>directions</span></div>
+      <div class="hstat"><span class="n" data-count="2">2</span><span class="l">Active<br/>projects</span></div>
+      <div class="hstat"><span class="n" data-count="1">1</span><span class="l">Independent<br/>researcher</span></div>
     </div>
   </div>
   <div class="hero-foot">
@@ -335,6 +603,8 @@
   </div>
 </div>
 
+<div class="marquee" aria-label="Research keywords"><div class="marquee-track"><div style="display:flex"><span>Multi-view Learning</span><b aria-hidden="true">✦</b><span>Source-Free Domain Adaptation</span><b aria-hidden="true">✦</b><span>Reliable Machine Learning</span><b aria-hidden="true">✦</b><span>Claim-to-Evidence Chains</span><b aria-hidden="true">✦</b><span>Clean-Checkout Reproduction</span><b aria-hidden="true">✦</b><span>Autonomous Scientific Validation</span><b aria-hidden="true">✦</b></div><div style="display:flex" aria-hidden="true"><span>Multi-view Learning</span><b aria-hidden="true">✦</b><span>Source-Free Domain Adaptation</span><b aria-hidden="true">✦</b><span>Reliable Machine Learning</span><b aria-hidden="true">✦</b><span>Claim-to-Evidence Chains</span><b aria-hidden="true">✦</b><span>Clean-Checkout Reproduction</span><b aria-hidden="true">✦</b><span>Autonomous Scientific Validation</span><b aria-hidden="true">✦</b></div></div></div>
+
 <!-- ================= RESEARCH ================= -->
 <section id="research">
   <div class="wrap">
@@ -346,7 +616,7 @@
       </div>
     </div>
 
-    <article class="dir rv">
+    <article class="dir rv" id="dir-multiview">
       <div class="num">01</div>
       <div>
         <h3>Multi-view Learning</h3>
@@ -356,7 +626,7 @@
       <p>Multi-view learning and unsupervised clustering: how complementary views of the same data — different sensors, features, or modalities — can be fused so the shared structure emerges and view-specific noise falls away. <strong>View weighting, noisy views, and missing views</strong> are first-class concerns, not afterthoughts.</p>
     </article>
 
-    <article class="dir rv" style="--d:.08s">
+    <article class="dir rv" id="dir-domain" style="--d:.08s">
       <div class="num">02</div>
       <div>
         <h3>Domain Adaptation</h3>
@@ -366,7 +636,7 @@
       <p>Source-free domain adaptation and vision–language models: adapting a model to a new domain <strong>without access to the source data</strong>, and preserving what large pretrained vision–language models already know while they adapt.</p>
     </article>
 
-    <article class="dir rv" style="--d:.16s">
+    <article class="dir rv" id="dir-reliable" style="--d:.16s">
       <div class="num">03</div>
       <div>
         <h3>Reliable Machine Learning</h3>
@@ -374,6 +644,77 @@
       </div>
       <p>Trustworthy machine learning and experimental reproducibility. Clustering conclusions are unusually fragile — normalization, cluster count, and missing-view rate can each flip <strong>ACC, NMI, and ARI</strong>. We build robustness audits and claim-to-evidence chains so every conclusion can be traced to the experiments that support it, reproduced from a clean checkout.</p>
     </article>
+  </div>
+</section>
+
+<!-- ================= TOPICS / RESEARCH ATLAS ================= -->
+<section class="rule" id="topics" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-label">Research atlas<span class="no">Topics we work in</span></p>
+      <div>
+        <h2>The territory, <em>mapped.</em></h2>
+        <p class="sec-lede">Eight topics define the lab's working territory — from multi-view clustering to the evaluation science that decides whether any of it can be believed. Each carries the question we keep returning to.</p>
+      </div>
+    </div>
+    <div class="atlas">
+      <article class="topic rv" style="--d:0.06s">
+        <span class="tn">T.01</span>
+        <h3>Multi-view Clustering</h3>
+        <p>The same samples, described several ways at once. Fuse the views so shared cluster structure emerges without any labels.</p>
+        <p class="tq">“Which view should be trusted, and by how much?”</p>
+        <div class="tags"><span>spectral clustering</span><span>graph fusion</span><span>consensus</span></div>
+      </article>
+      <article class="topic rv" style="--d:0.12s">
+        <span class="tn">T.02</span>
+        <h3>Incomplete Multi-view Learning</h3>
+        <p>Real data drops views: a sensor fails, a modality is absent. Methods must degrade gracefully as the missing rate climbs.</p>
+        <p class="tq">“How much missingness can a conclusion survive?”</p>
+        <div class="tags"><span>missing-view imputation</span><span>alignment</span><span>robustness curves</span></div>
+      </article>
+      <article class="topic rv" style="--d:0.18s">
+        <span class="tn">T.03</span>
+        <h3>Contrastive Learning</h3>
+        <p>Learn representations by pulling matching pairs together and pushing others apart — the engine behind most modern visual features.</p>
+        <p class="tq">“What makes a positive pair truly positive?”</p>
+        <div class="tags"><span>InfoNCE</span><span>augmentation</span><span>negative mining</span></div>
+      </article>
+      <article class="topic rv" style="--d:0.00s">
+        <span class="tn">T.04</span>
+        <h3>Source-Free Domain Adaptation</h3>
+        <p>Adapt to a new domain with only a pretrained model and unlabeled target data. No source examples, no labels to check against.</p>
+        <p class="tq">“How do you know adaptation helped, not harmed?”</p>
+        <div class="tags"><span>pseudo-labels</span><span>entropy minimization</span><span>self-training</span></div>
+      </article>
+      <article class="topic rv" style="--d:0.06s">
+        <span class="tn">T.05</span>
+        <h3>Vision–Language Models</h3>
+        <p>Models like CLIP align images and text in one space, enabling zero-shot recognition — and new failure modes when domains shift.</p>
+        <p class="tq">“What survives adaptation, and what is forgotten?”</p>
+        <div class="tags"><span>CLIP</span><span>prompt tuning</span><span>zero-shot transfer</span></div>
+      </article>
+      <article class="topic rv" style="--d:0.12s">
+        <span class="tn">T.06</span>
+        <h3>Self-Supervised Learning</h3>
+        <p>Structure learned from unlabeled data itself: masking, clustering assignments, and teacher–student agreement at scale.</p>
+        <p class="tq">“When does self-agreement become self-deception?”</p>
+        <div class="tags"><span>masked modeling</span><span>DINO</span><span>clustering assignments</span></div>
+      </article>
+      <article class="topic rv" style="--d:0.18s">
+        <span class="tn">T.07</span>
+        <h3>Representation Alignment</h3>
+        <p>Two views, two modalities, or two models — measuring and enforcing that their internal geometry describes the same world.</p>
+        <p class="tq">“Aligned in space, or merely correlated?”</p>
+        <div class="tags"><span>optimal transport</span><span>cross-view matching</span><span>CKA</span></div>
+      </article>
+      <article class="topic rv" style="--d:0.00s">
+        <span class="tn">T.08</span>
+        <h3>Robust Evaluation</h3>
+        <p>Seeds, normalization, and cluster count can flip a ranking. Evaluation itself is a research object, not a formality.</p>
+        <p class="tq">“Is the improvement real, or an artifact of conditions?”</p>
+        <div class="tags"><span>ACC / NMI / ARI</span><span>variance audits</span><span>claim-to-evidence</span></div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -388,11 +729,12 @@
       </div>
     </div>
 
-    <article class="proj rv">
+    <article class="proj rv" id="proj-chase">
       <div>
         <h3 class="pname">CHASE</h3>
         <p class="ptitle">Multi-view clustering</p>
         <span class="st st-std">Active project</span>
+        <div class="tags"><span>unlabeled view weighting</span><span>missing views</span><span>metric fragility</span></div>
         <figure class="motif" style="margin-left:0;margin-right:0">
           <svg viewBox="0 0 520 220" role="img" aria-label="Abstract schematic: two views of the same clustered samples, linked across views">
             <rect x="14" y="14" width="226" height="192" fill="none" stroke="#ddd5c4"/>
@@ -427,11 +769,12 @@
       </div>
     </article>
 
-    <article class="proj rv">
+    <article class="proj rv" id="proj-keepclip">
       <div>
         <h3 class="pname">Keep<em>CLIP</em></h3>
         <p class="ptitle">Source-free domain adaptation for vision–language models</p>
         <span class="st st-std">Active project</span>
+        <div class="tags"><span>no source data</span><span>pseudo-label bias</span><span>catastrophic forgetting</span></div>
         <figure class="motif" style="margin-left:0;margin-right:0">
           <svg viewBox="0 0 520 220" role="img" aria-label="Abstract schematic: a pretrained model's knowledge core preserved while adapting to a new domain ring">
             <circle cx="260" cy="110" r="92" fill="none" stroke="#ddd5c4"/>
@@ -462,6 +805,63 @@
         </ul>
       </div>
     </article>
+  </div>
+</section>
+
+<!-- ================= LITERATURE MAP ================= -->
+<section class="rule" id="literature">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-label">Literature map<span class="no">Foundations we build on</span></p>
+      <div>
+        <h2>Standing on <em>named shoulders.</em></h2>
+        <p class="sec-lede">The landmark papers that define our field's current shape — <strong>other groups' work, credited as such</strong>, and the reading that frames CHASE and KeepCLIP. Our own publications will be listed separately as they become public.</p>
+      </div>
+    </div>
+    <article class="paper rv">
+      <div class="yr">2020<small>NeurIPS</small></div>
+      <div><span class="short">SwAV</span><h3>Unsupervised Learning of Visual Features by Contrasting Cluster Assignments</h3></div>
+      <p>Clustering as a training signal: assignments computed online become the targets. <strong>Directly relevant</strong> to how cluster structure and representation learning inform each other.</p>
+    </article>
+    <article class="paper rv">
+      <div class="yr">2020<small>ICML</small></div>
+      <div><span class="short">SimCLR</span><h3>A Simple Framework for Contrastive Learning of Visual Representations</h3></div>
+      <p>Showed that augmentation choice, projection heads, and batch scale make contrastive learning work. The reference point for <strong>positive-pair design</strong>.</p>
+    </article>
+    <article class="paper rv">
+      <div class="yr">2021<small>ICLR</small></div>
+      <div><span class="short">ViT</span><h3>An Image is Worth 16×16 Words: Transformers for Image Recognition at Scale</h3></div>
+      <p>Images as token sequences. The architecture shift that made large-scale visual pretraining — and everything built on it — possible.</p>
+    </article>
+    <article class="paper rv">
+      <div class="yr">2021<small>ICML</small></div>
+      <div><span class="short">CLIP</span><h3>Learning Transferable Visual Models From Natural Language Supervision</h3></div>
+      <p>Image–text alignment at web scale, enabling zero-shot recognition. <strong>KeepCLIP starts here:</strong> what happens to that knowledge under domain shift?</p>
+    </article>
+    <article class="paper rv">
+      <div class="yr">2021<small>ICCV</small></div>
+      <div><span class="short">DINO</span><h3>Emerging Properties in Self-Supervised Vision Transformers</h3></div>
+      <p>Self-distillation without labels yields features with striking semantic structure — and a teacher–student agreement problem worth auditing.</p>
+    </article>
+    <article class="paper rv">
+      <div class="yr">2022<small>CVPR</small></div>
+      <div><span class="short">MAE</span><h3>Masked Autoencoders Are Scalable Vision Learners</h3></div>
+      <p>Hide most of the image, reconstruct it. A simple pretext task that scales — and a lesson in how much structure redundancy carries.</p>
+    </article>
+    <article class="paper rv">
+      <div class="yr">2023<small>arXiv</small></div>
+      <div><span class="short">DINOv2</span><h3>DINOv2: Learning Robust Visual Features without Supervision</h3></div>
+      <p>Curated data plus self-supervised training produces general-purpose features. Raises the bar for what <strong>“frozen features”</strong> can already do.</p>
+    </article>
+    <article class="paper rv">
+      <div class="yr">2023<small>ICCV</small></div>
+      <div><span class="short">SAM</span><h3>Segment Anything</h3></div>
+      <p>Promptable segmentation trained on a billion masks. A foundation model whose generality reframes what downstream methods must still prove.</p>
+    </article>
+    <div class="toolbox rv">
+      <h3>Methods &amp; toolbox — the working kit</h3>
+      <div class="tools"><span class="hot">k-means</span><span class="">spectral clustering</span><span class="hot">contrastive objectives</span><span class="">optimal transport</span><span class="">graph alignment</span><span class="">prompt tuning</span><span class="">pseudo-labeling</span><span class="">entropy minimization</span><span class="">self-distillation</span><span class="">masked modeling</span><span class="hot">view weighting</span><span class="">missing-view imputation</span><span class="hot">ACC / NMI / ARI auditing</span><span class="">seed &amp; variance analysis</span><span class="">clean-checkout reproduction</span></div>
+    </div>
   </div>
 </section>
 
@@ -515,12 +915,20 @@
             <span class="mcell" data-k="NMI"><span class="mval" data-m="nmi">—</span><span class="bar"><i data-b="nmi"></i></span></span>
             <span class="mcell" data-k="ARI"><span class="mval" data-m="ari">—</span><span class="bar"><i data-b="ari"></i></span></span>
           </div>
+          <div class="verdict" id="verdict"><span class="vk">Verdict — read live from the metrics above</span><span id="verdictText">Computing…</span></div>
           <p class="foot">K-means (k = 3, best of 8 restarts) on standardized features. Fusion concatenates √w·View 1 and √(1−w)·View 2; a missing View 2 is imputed with the view mean. Metrics are computed from scratch in this page — no numbers are hard-coded.</p>
         </div>
       </div>
 
       <div class="controls rv" style="--d:.1s">
-        <h3>Conditions</h3>
+        <h3>Preset scenarios</h3>
+        <div class="presets" role="group" aria-label="Preset scenarios">
+          <button type="button" data-preset="clean" aria-pressed="false"><span class="pt">Clean</span><span class="pd">σ 0.10 · missing 0%</span></button>
+          <button type="button" data-preset="noisy" aria-pressed="false"><span class="pt">Noisy views</span><span class="pd">σ 1.10 · missing 10%</span></button>
+          <button type="button" data-preset="missing" aria-pressed="false"><span class="pt">50% missing</span><span class="pd">σ 0.35 · missing 50%</span></button>
+          <button type="button" data-preset="collapse" aria-pressed="false"><span class="pt">View collapse</span><span class="pd">w 0.92 · σ 0.85 · missing 25%</span></button>
+        </div>
+        <h3 style="margin-top:30px">Conditions</h3>
 
         <div class="ctl">
           <label for="weight">View weight <output id="weightOut">w = 0.50</output></label>
@@ -567,6 +975,15 @@
         <h2>Evidence you can check, <em>not claims you must trust.</em></h2>
         <p class="sec-lede">What is public today, the standard every claim must meet, and what is still forthcoming. Nothing on this page is a paper result unless it says so.</p>
       </div>
+    </div>
+
+    <div class="chain rv" aria-label="Claim-to-evidence chain">
+      <div class="chain-node"><span class="cn">Step 1</span><span class="ct">Claim</span><span class="cd">The conclusion, stated precisely enough to be wrong.</span></div>
+      <div class="chain-node"><span class="cn">Step 2</span><span class="ct">Config</span><span class="cd">Hyperparameters, seeds, and protocol, frozen in writing.</span></div>
+      <div class="chain-node"><span class="cn">Step 3</span><span class="ct">Data</span><span class="cd">Dataset version and preprocessing, exactly as run.</span></div>
+      <div class="chain-node"><span class="cn">Step 4</span><span class="ct">Logs</span><span class="cd">Raw run output — including the runs that failed.</span></div>
+      <div class="chain-node"><span class="cn">Step 5</span><span class="ct">Metric code</span><span class="cd">The exact ACC / NMI / ARI implementation used.</span></div>
+      <div class="chain-node final"><span class="cn">Step 6</span><span class="ct">Verdict</span><span class="cd">Supported, unsupported, or undecided — with gaps named.</span></div>
     </div>
 
     <div class="ev rv">
@@ -689,7 +1106,54 @@
     </div>
     <div class="row rv">
       <div class="when">Public surface</div>
-      <p>This site at <strong>cvresearchlab.co</strong>, the research email <a class="lnk" href="mailto:xuanpu@cvresearchlab.co">xuanpu@cvresearchlab.co</a>, and the in-browser demo above — whose metric code anyone can read in the page source and check against the numbers it shows.</p>
+      <p>This site at <strong>cvresearchlab.co</strong> and the in-browser demo above — whose metric code anyone can read in the page source and check against the numbers it shows.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BENCHMARKS ================= -->
+<section class="rule" id="benchmarks">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-label">Benchmarks &amp; datasets<span class="no">The evaluation landscape</span></p>
+      <div>
+        <h2>Where claims go <em>to be tested.</em></h2>
+        <p class="sec-lede">The public benchmarks that define evaluation in multi-view clustering and domain adaptation. Listed as the landscape our work is measured against — <strong>no scores are claimed here</strong>; results appear only with their full evidence chain.</p>
+      </div>
+    </div>
+    <div class="bench">
+      <div class="brow rv">
+        <div class="bhead"><h3>Office-Home</h3><span class="btag">Domain adaptation</span></div>
+        <p>Four visual domains — Art, Clipart, Product, Real-World — over 65 categories. The standard first test for whether adaptation survives a <strong>style gap</strong>, not just a camera change.</p>
+      </div>
+      <div class="brow rv">
+        <div class="bhead"><h3>VisDA-2017</h3><span class="btag">Domain adaptation</span></div>
+        <p>Synthetic renders adapted to real photographs. A large, deliberate <strong>sim-to-real gap</strong> that punishes methods which only memorize rendering artifacts.</p>
+      </div>
+      <div class="brow rv">
+        <div class="bhead"><h3>DomainNet</h3><span class="btag">Domain adaptation</span></div>
+        <p>Six domains and 345 categories, from sketches to real photos. Scale makes it the benchmark where <strong>small-sample luck</strong> stops being a strategy.</p>
+      </div>
+      <div class="brow rv">
+        <div class="bhead"><h3>Caltech101-7 / -20</h3><span class="btag">Multi-view clustering</span></div>
+        <p>Image samples described by multiple handcrafted feature views. A classic testbed for <strong>view fusion</strong> where each view alone is weak in a different way.</p>
+      </div>
+      <div class="brow rv">
+        <div class="bhead"><h3>Reuters</h3><span class="btag">Multi-view clustering</span></div>
+        <p>Multilingual news documents: the same story in several languages as separate views. Structure must emerge <strong>across languages</strong> with no labels to arbitrate.</p>
+      </div>
+      <div class="brow rv">
+        <div class="bhead"><h3>BDGP</h3><span class="btag">Multi-view clustering</span></div>
+        <p>Drosophila embryo images with visual and textual views. A reminder that views can be <strong>different modalities</strong>, not just different features.</p>
+      </div>
+      <div class="brow rv">
+        <div class="bhead"><h3>Handwritten</h3><span class="btag">Multi-view clustering</span></div>
+        <p>Handwritten digits under six feature views — Fourier coefficients, pixel averages, morphological features, and more. Small, clean, and ideal for <strong>missing-view stress tests</strong>.</p>
+      </div>
+      <div class="brow rv">
+        <div class="bhead"><h3>Scene-15</h3><span class="btag">Multi-view clustering</span></div>
+        <p>Fifteen scene categories across complementary descriptors. Where <strong>view weighting</strong> decisions show up directly in ACC, NMI, and ARI.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -738,8 +1202,69 @@
       <div><h2>Lab <em>notes.</em></h2></div>
     </div>
     <div class="row rv">
-      <div class="when">2026</div>
-      <p><strong>CV Research Lab website and research email launched</strong> at cvresearchlab.co.</p>
+      <div class="when">2026 · Founded</div>
+      <p><strong>CV Research Lab founded</strong> as an independent research lab for computer vision and machine learning, by Xuanpu Zhang.</p>
+    </div>
+    <div class="row rv">
+      <div class="when">2026 · Public surface</div>
+      <p><strong>Website launched</strong> at cvresearchlab.co as the lab's public surface.</p>
+    </div>
+    <div class="row rv">
+      <div class="when">2026 · Active projects</div>
+      <p><strong>CHASE</strong> (multi-view clustering) and <strong>KeepCLIP</strong> (source-free domain adaptation) running as the lab's two active projects, each with named technical difficulties.</p>
+    </div>
+    <div class="row rv">
+      <div class="when">2026 · Open demo</div>
+      <p><strong>Interactive clustering demo published</strong> on this site — synthetic data, live ACC / NMI / ARI computed in the browser, metric code open to inspection.</p>
+    </div>
+    <div class="row rv">
+      <div class="when">2026 · Submission</div>
+      <p><strong>First-author CVPR submission</strong> from the lab's founder. Details stay anonymous while review is double-blind.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ + GLOSSARY ================= -->
+<section class="rule" id="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-label">FAQ<span class="no">Questions, answered plainly</span></p>
+      <div><h2>Asked, <em>answered.</em></h2></div>
+    </div>
+    <div class="faq">
+      <details class="rv">
+        <summary>What exactly is CV Research Lab?<span class="pm" aria-hidden="true">+</span></summary>
+        <p class="fa">An <strong>independent, one-researcher lab</strong> for computer vision and machine learning, founded by Xuanpu Zhang in 2026. No institutional affiliation, team, or funding is claimed — the independence is the point, and the evidence standards are how it earns trust.</p>
+      </details>
+      <details class="rv">
+        <summary>What does the lab actually work on?<span class="pm" aria-hidden="true">+</span></summary>
+        <p class="fa">Three directions — <strong>multi-view learning, domain adaptation, and reliable machine learning</strong> — through two active projects: CHASE (multi-view clustering) and KeepCLIP (source-free adaptation of vision–language models). The unifying question is whether a result is real or an artifact of experimental conditions.</p>
+      </details>
+      <details class="rv">
+        <summary>Where are the papers and results?<span class="pm" aria-hidden="true">+</span></summary>
+        <p class="fa">Publications, code, and result tables are listed <strong>as they become public</strong>. Work under double-blind review is not described in identifying detail, and no number appears on this site without its claim-to-evidence chain: config, data version, logs, and metric code.</p>
+      </details>
+      <details class="rv">
+        <summary>Is the interactive demo real research data?<span class="pm" aria-hidden="true">+</span></summary>
+        <p class="fa">No — it is <strong>synthetic data, labeled as such</strong>. What is real is the computation: k-means and the ACC / NMI / ARI metrics run live in your browser from code you can read in the page source. It demonstrates how conclusions move under noise and missing views; it is not a paper result.</p>
+      </details>
+      <details class="rv">
+        <summary>Can I collaborate or get in touch?<span class="pm" aria-hidden="true">+</span></summary>
+        <p class="fa"><strong>Research inquiries are welcome.</strong> Correspondence is by introduction — multi-view learning, domain adaptation, and conclusion auditing are the topics most likely to start a conversation.</p>
+      </details>
+    </div>
+    <div id="glossary" style="scroll-margin-top:88px;margin-top:84px">
+      <p class="sec-label rv">Glossary<span class="no">The vocabulary of the lab</span></p>
+      <dl class="gloss">
+      <div class="gterm rv"><dt>ACC</dt><dd>Clustering accuracy: the best label-to-cluster matching, scored as a fraction correct.</dd></div>
+      <div class="gterm rv"><dt>NMI</dt><dd>Normalized mutual information: how much knowing the cluster tells you about the true class, 0 to 1.</dd></div>
+      <div class="gterm rv"><dt>ARI</dt><dd>Adjusted Rand index: pair-counting agreement between clustering and truth, corrected for chance.</dd></div>
+      <div class="gterm rv"><dt>View</dt><dd>One description of a sample — a sensor, feature set, language, or modality among several.</dd></div>
+      <div class="gterm rv"><dt>Source-free</dt><dd>Adaptation without access to the original training data; only the pretrained model travels.</dd></div>
+      <div class="gterm rv"><dt>Zero-shot</dt><dd>Recognizing categories never seen in training, via aligned image–text representations.</dd></div>
+      <div class="gterm rv"><dt>Pseudo-label</dt><dd>A model's own prediction reused as a training target — powerful, and prone to self-confirmation.</dd></div>
+      <div class="gterm rv"><dt>Contrastive</dt><dd>Learning by pulling matching pairs together in representation space and pushing others apart.</dd></div>
+      </dl>
     </div>
   </div>
 </section>
@@ -751,17 +1276,10 @@
       <p class="sec-label">Contact<span class="no">10 / Write to us</span></p>
       <div>
         <h2>Talk to <em>the lab.</em></h2>
-        <p class="sec-lede">Questions about multi-view learning, domain adaptation, or conclusion auditing — write to us.</p>
+        <p class="sec-lede">Research inquiries are welcome. Correspondence by introduction.</p>
       </div>
     </div>
-    <div class="mail-row rv">
-      <a class="mail" href="mailto:xuanpu@cvresearchlab.co">xuanpu@cvresearchlab.co</a>
-      <button class="copy-btn" id="copyBtn" type="button">Copy email</button>
-    </div>
-    <div class="profiles rv">
-      <span class="plabel">GitHub</span>
-      <a class="lnk" href="https://github.com/1665275408-collab" target="_blank" rel="noopener noreferrer">github.com/1665275408-collab</a>
-    </div>
+    <p class="mail rv" style="border-bottom:none">Multi-view learning · Domain adaptation · Reliable ML</p>
   </div>
 </section>
 
@@ -771,6 +1289,10 @@
     <div class="foot">
       <nav aria-label="Footer">
         <a href="#research">Research</a>
+        <a href="#topics">Atlas</a>
+        <a href="#literature">Literature</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#faq">FAQ</a>
         <a href="#projects">Projects</a>
         <a href="#demo">Demo</a>
         <a href="#evidence">Evidence</a>
@@ -780,12 +1302,13 @@
         <a href="#people">People</a>
         <a href="#news">News</a>
         <a href="#contact">Contact</a>
-        <a href="https://github.com/1665275408-collab" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
       <span class="mono">CV Research Lab · Independent research lab · cvresearchlab.co</span>
     </div>
   </div>
 </footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
 
 <script>
 (function(){
@@ -1040,16 +1563,31 @@
       fusion:kmeans(XF,mulberry32(seed^0x2222)),
       view2:kmeans(X2,mulberry32(seed^0x3333))
     };
+    var allVals={};
     ["single","fusion","view2"].forEach(function(m){
       var row=document.getElementById("m-"+m);
       row.classList.toggle("active",m===mode);
       var vals={acc:acc(truth,results[m]),nmi:nmi(truth,results[m]),ari:ari(truth,results[m])};
+      allVals[m]=vals;
       ["acc","nmi","ari"].forEach(function(k){
         row.querySelector('[data-m="'+k+'"]').textContent=vals[k].toFixed(3);
         row.querySelector('[data-b="'+k+'"]').style.width=Math.max(0,Math.min(1,vals[k]))*100+"%";
       });
     });
     els.title.textContent=MODE_NAMES[mode];
+    (function(){
+      var vt=document.getElementById("verdictText"); if(!vt)return;
+      var bestSingle=Math.max(allVals.single.acc,allVals.view2.acc);
+      var bestName=allVals.single.acc>=allVals.view2.acc?"View 1 only":"View 2 only";
+      var d=allVals.fusion.acc-bestSingle, msg;
+      if(allVals.fusion.acc>=0.95&&bestSingle>=0.95&&sigma<=0.15&&miss<=0.02)msg="<strong>Everything works here.</strong> Under these clean conditions (σ = "+sigma.toFixed(2)+", "+Math.round(miss*100)+"% missing) all three methods recover the structure — exactly the regime where weak methods look strong. Add noise or drop views to separate them.";
+      else if(allVals.fusion.acc>=0.95&&bestSingle>=0.95)msg="<strong>Everything holds — for now.</strong> Even at σ = "+sigma.toFixed(2)+" with "+Math.round(miss*100)+"% of View 2 missing, all three methods still recover the structure. Push the sliders further to find where they separate.";
+      else if(d>0.03)msg="<strong>Fusion wins by "+d.toFixed(3)+" ACC</strong> over the best single view ("+bestName+"). The views are covering for each other: what one view blurs, the other resolves.";
+      else if(d<-0.03)msg="<strong>Fusion loses by "+Math.abs(d).toFixed(3)+" ACC</strong> to "+bestName+". The weaker view is dragging the stronger one down — weighting views without labels is the hard part.";
+      else if(bestSingle<0.6)msg="<strong>Near collapse everywhere.</strong> No method recovers the structure reliably under these conditions; any ranking among them would be noise dressed as a conclusion.";
+      else msg="<strong>Dead heat.</strong> Fusion and "+bestName+" are within "+Math.abs(d).toFixed(3)+" ACC — a gap this small can flip with a different seed, which is why single-run rankings mislead.";
+      vt.innerHTML=msg;
+    })();
     animateDemo(raw1,results[mode],isMissing);
   }
 
@@ -1122,19 +1660,127 @@
   var dT;window.addEventListener("resize",function(){clearTimeout(dT);dT=setTimeout(runDemo,150);});
   genData();runDemo();
 
-  /* ---------- Copy email ---------- */
-  var copyBtn=document.getElementById("copyBtn");
-  copyBtn.addEventListener("click",function(){
-    var email="xuanpu@cvresearchlab.co";
-    function done(){copyBtn.textContent="Copied ✓";setTimeout(function(){copyBtn.textContent="Copy email";},2000);}
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(email).then(done,function(){copyBtn.textContent=email;});
-    }else{
-      var ta=document.createElement("textarea");ta.value=email;document.body.appendChild(ta);ta.select();
-      try{document.execCommand("copy");done();}catch(e){copyBtn.textContent=email;}
-      document.body.removeChild(ta);
-    }
+
+  /* ---------- Multi-level nav: dropdowns + mobile accordion ---------- */
+  var navItems=document.querySelectorAll(".nav-item");
+  function closeDropdowns(except){
+    navItems.forEach(function(it){
+      if(it!==except){it.classList.remove("open");it.querySelector(".nav-btn").setAttribute("aria-expanded","false");}
+    });
+  }
+  navItems.forEach(function(it){
+    var btn=it.querySelector(".nav-btn");
+    btn.addEventListener("click",function(){
+      var willOpen=!it.classList.contains("open");
+      closeDropdowns(it);
+      it.classList.toggle("open",willOpen);
+      btn.setAttribute("aria-expanded",willOpen?"true":"false");
+    });
+    it.querySelectorAll(".dropdown a").forEach(function(a){
+      a.addEventListener("click",function(){closeDropdowns(null);});
+    });
   });
+  document.addEventListener("click",function(e){
+    if(!e.target.closest(".nav-item"))closeDropdowns(null);
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){closeDropdowns(null);closeMobile();}
+  });
+
+  var burger=document.getElementById("burger"),mobileMenu=document.getElementById("mobileMenu");
+  function closeMobile(){
+    if(!mobileMenu.classList.contains("open"))return;
+    mobileMenu.classList.remove("open");
+    burger.setAttribute("aria-expanded","false");
+    burger.setAttribute("aria-label","Open menu");
+    document.body.style.overflow="";
+  }
+  burger.addEventListener("click",function(){
+    var open=mobileMenu.classList.toggle("open");
+    burger.setAttribute("aria-expanded",open?"true":"false");
+    burger.setAttribute("aria-label",open?"Close menu":"Open menu");
+    document.body.style.overflow=open?"hidden":"";
+  });
+  document.querySelectorAll(".mm-head").forEach(function(head){
+    head.addEventListener("click",function(){
+      var group=head.parentElement,open=group.classList.toggle("open");
+      head.setAttribute("aria-expanded",open?"true":"false");
+    });
+  });
+  mobileMenu.querySelectorAll("a").forEach(function(a){a.addEventListener("click",closeMobile);});
+
+  /* ---------- Hero counters ---------- */
+  document.querySelectorAll("[data-count]").forEach(function(el){
+    var target=+el.getAttribute("data-count");
+    if(reduced){el.textContent=target;return;}
+    var start=null;
+    function step(ts){
+      if(!start)start=ts;
+      var t=Math.min(1,(ts-start)/1100),e=1-Math.pow(1-t,3);
+      el.textContent=Math.round(target*e);
+      if(t<1)requestAnimationFrame(step);
+    }
+    setTimeout(function(){requestAnimationFrame(step);},650);
+  });
+
+  /* ---------- Demo presets: animate sliders ---------- */
+  var PRESETS={
+    clean:{weight:50,noise:10,missing:0},
+    noisy:{weight:50,noise:110,missing:10},
+    missing:{weight:50,noise:35,missing:50},
+    collapse:{weight:92,noise:85,missing:25}
+  };
+  var presetAnim=null;
+  document.querySelectorAll("[data-preset]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      document.querySelectorAll("[data-preset]").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
+      var target=PRESETS[btn.dataset.preset];
+      var from={weight:+els.weight.value,noise:+els.noise.value,missing:+els.missing.value};
+      if(reduced){
+        els.weight.value=target.weight;els.noise.value=target.noise;els.missing.value=target.missing;runDemo();return;
+      }
+      if(presetAnim)cancelAnimationFrame(presetAnim);
+      var start=null,frame=0;
+      function step(ts){
+        if(!start)start=ts;
+        var t=Math.min(1,(ts-start)/650),e=1-Math.pow(1-t,3);
+        els.weight.value=Math.round(from.weight+(target.weight-from.weight)*e);
+        els.noise.value=Math.round(from.noise+(target.noise-from.noise)*e);
+        els.missing.value=Math.round(from.missing+(target.missing-from.missing)*e);
+        frame++;
+        if(frame%2===0||t>=1)runDemo();
+        if(t<1)presetAnim=requestAnimationFrame(step);
+      }
+      presetAnim=requestAnimationFrame(step);
+    });
+  });
+  [els.weight,els.noise,els.missing].forEach(function(el){
+    el.addEventListener("input",function(){
+      document.querySelectorAll("[data-preset]").forEach(function(b){b.setAttribute("aria-pressed","false");});
+    });
+  });
+
+  /* ---------- Magnetic buttons (fine pointers only) ---------- */
+  if(window.matchMedia("(hover:hover) and (pointer:fine)").matches&&!reduced){
+    document.querySelectorAll(".btn,.nav-links a.cta").forEach(function(el){
+      el.addEventListener("pointermove",function(e){
+        var r=el.getBoundingClientRect();
+        var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        el.style.transform="translate("+(x*7)+"px,"+(y*5-2)+"px)";
+      });
+      el.addEventListener("pointerleave",function(){el.style.transform="";});
+    });
+  }
+
+  /* ---------- Back to top ---------- */
+  var toTop=document.getElementById("toTop");
+  window.addEventListener("scroll",function(){
+    toTop.classList.toggle("show",window.scrollY>900);
+  },{passive:true});
+  toTop.addEventListener("click",function(){
+    window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+  });
+
 })();
 </script>
 </body>
