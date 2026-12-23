@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="CV Research Lab — independent research in computer vision and machine learning. Founded by Xuanpu Zhang." />
+<link rel="icon" href="data:," />
+<title>CV Research Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  button, a.btn, summary { min-height: 2.75rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    --bg:#faf8f3; --bg2:#f3efe6; --ink:#141310; --muted:#66625a; --faint:#8d887d;
+    --line:#e3ddd0; --klein:#002fa7; --klein-soft:#e8ecfa;
+    --amber:#c47b12; --teal:#0e7c6b;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  html,body{overflow-x:clip}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.6;font-size:16.5px}
+  a{color:inherit}
+  ::selection{background:var(--klein);color:#fff}
+  .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 32px}
+  @media(max-width:640px){.wrap{padding:0 20px}}
+
+  /* nav */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(250,248,243,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:650;letter-spacing:-.015em;font-size:16.5px;min-height:44px}
+  .brand .sq{width:13px;height:13px;background:var(--klein);flex:none}
+  .brand small{font-family:var(--mono);font-weight:400;font-size:11.5px;color:var(--faint);letter-spacing:.03em}
+  .nav-links{display:flex;gap:2px;align-items:center}
+  .nav-links a{text-decoration:none;font-size:14px;color:var(--muted);padding:10px 12px;min-height:44px;display:inline-flex;align-items:center}
+  .nav-links a:hover{color:var(--klein)}
+  .nav-links a.cta{color:#fff;background:var(--klein);font-weight:600;padding:10px 18px;margin-left:10px}
+  .nav-links a.cta:hover{background:#00237d;color:#fff}
+  @media(max-width:760px){.nav-links a:not(.cta){display:none}.brand small{display:none}}
+
+  /* hero */
+  .hero{padding:168px 0 88px}
+  @media(max-width:720px){.hero{padding:124px 0 60px}}
+  .hero .domain{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--klein);margin:0}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(54px,8.5vw,104px);line-height:.98;letter-spacing:-.02em;margin:26px 0 0}
+  h1 em{font-style:italic;color:var(--klein)}
+  .hero-sub{font-size:clamp(19px,2.6vw,25px);line-height:1.45;letter-spacing:-.01em;max-width:30em;margin:34px 0 0;font-weight:500}
+  .hero-sub .dim{color:var(--muted);font-weight:400}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:34px;font-family:var(--mono);font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+  .hero-meta b{color:var(--ink);font-weight:500}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:42px}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:15px;padding:13px 24px;border:1px solid var(--ink);transition:background .15s,color .15s}
+  .btn-solid{background:var(--klein);border-color:var(--klein);color:#fff}
+  .btn-solid:hover{background:#00237d}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--klein);color:var(--klein)}
+
+  .hero-viz{margin:76px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0 16px}
+  .viz-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding-bottom:14px}
+  .viz-head .k{color:var(--klein)}
+  #heroCanvas{display:block;width:100%;max-width:100%;height:380px}
+  @media(max-width:640px){#heroCanvas{height:300px}}
+  .viz-foot{display:flex;flex-wrap:wrap;gap:8px 26px;padding-top:14px;font-size:13px;color:var(--muted)}
+  .viz-foot i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:7px}
+  .viz-foot .note{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+
+  /* sections */
+  section{padding:104px 0}
+  @media(max-width:720px){section{padding:70px 0}}
+  .sec-head{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;margin-bottom:64px}
+  @media(max-width:820px){.sec-head{grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:44px}}
+  .sec-label{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--klein);margin:10px 0 0}
+  .sec-label::before{content:"";display:block;width:13px;height:13px;background:var(--klein);margin-bottom:14px}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.6vw,54px);line-height:1.08;letter-spacing:-.018em;margin:0;max-width:17em}
+  h2 em{font-style:italic;color:var(--klein)}
+  .sec-lede{font-size:18px;color:var(--muted);max-width:42em;margin:24px 0 0}
+  .sec-lede strong{color:var(--ink);font-weight:600}
+
+  /* research directions — hairline rows, no cards */
+  .dir{display:grid;grid-template-columns:110px minmax(0,1.1fr) minmax(0,1fr);gap:36px;padding:44px 0;border-top:1px solid var(--line)}
+  .dir:last-of-type{border-bottom:1px solid var(--line)}
+  @media(max-width:820px){.dir{grid-template-columns:minmax(0,1fr);gap:12px;padding:34px 0}}
+  .dir .num{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--klein);line-height:1}
+  .dir h3{font-size:25px;letter-spacing:-.02em;margin:0;font-weight:650}
+  .dir .zh{color:var(--muted);font-size:15px;margin-top:5px}
+  .dir p{color:var(--muted);margin:0;font-size:16px}
+  .dir p strong{color:var(--ink);font-weight:600}
+  .project{margin-top:18px;font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;color:var(--muted)}
+  .project b{display:inline-block;color:var(--klein);border:1px solid var(--klein);padding:3px 10px;font-weight:500;margin-right:10px;letter-spacing:.1em}
+
+  /* demo */
+  .demo{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .demo-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:56px;align-items:start}
+  @media(max-width:920px){.demo-grid{grid-template-columns:minmax(0,1fr);gap:40px}}
+  .demo-panel{background:#fffdf8;border:1px solid var(--line);padding:20px 20px 14px}
+  .demo-panel .viz-head{border-bottom:1px solid var(--line);margin-bottom:6px}
+  #demoCanvas{display:block;width:100%;max-width:100%;height:430px}
+  @media(max-width:640px){#demoCanvas{height:330px}.demo-panel{padding:16px 12px 10px}}
+  .legend{display:flex;flex-wrap:wrap;gap:7px 22px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:13px}
+  .legend .sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+  .legend .shape{font-size:13px;color:var(--ink);margin-right:6px}
+  .synthetic{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);border:1px solid var(--amber);padding:4px 11px;margin-bottom:22px}
+
+  .controls h3{font-size:15px;font-family:var(--mono);font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  .ctl{padding:20px 0;border-bottom:1px solid var(--line)}
+  .ctl:first-of-type{border-top:1px solid var(--line)}
+  .ctl label{display:flex;justify-content:space-between;gap:14px;font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+  .ctl label output{font-family:var(--mono);font-weight:500;color:var(--klein);font-size:14.5px;white-space:nowrap}
+  .ctl .hint{font-size:13.5px;color:var(--muted);margin:5px 0 12px}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:0}
+  input[type=range]::-webkit-slider-runnable-track{height:2px;background:#cfc8b8}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--klein);border:3px solid #fffdf8;box-shadow:0 0 0 1.5px var(--klein);margin-top:-10px}
+  input[type=range]::-moz-range-track{height:2px;background:#cfc8b8}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--klein);border:3px solid #fffdf8;box-shadow:0 0 0 1.5px var(--klein)}
+  .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ink);margin-top:12px}
+  .seg button{font-family:var(--sans);font-size:13.5px;font-weight:600;background:transparent;border:none;border-right:1px solid var(--ink);padding:11px 6px;cursor:pointer;color:var(--ink)}
+  .seg button:last-child{border-right:none}
+  .seg button[aria-pressed=true]{background:var(--klein);color:#fff}
+  .demo-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .demo-actions button{font-family:var(--sans);font-size:14px;font-weight:600;background:transparent;border:1px solid var(--ink);padding:11px 18px;cursor:pointer}
+  .demo-actions button:hover{border-color:var(--klein);color:var(--klein)}
+
+  .metrics{margin-top:30px}
+  .metrics h3{font-size:15px;font-family:var(--mono);font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+  .mrow{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,.65fr));gap:10px;align-items:baseline;padding:13px 10px;border-top:1px solid var(--line);font-size:14.5px}
+  .mrow.head{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding-top:0;border-top:none}
+  .mrow .mname{font-weight:600;letter-spacing:-.01em}
+  .mrow .mval{font-family:var(--mono);font-size:16px;text-align:right}
+  .mrow.active{background:var(--klein-soft)}
+  .mrow.active .mname{color:var(--klein)}
+  .metrics .foot{font-size:13px;color:var(--muted);margin:14px 0 0}
+
+  /* projects / evidence / challenges / infrastructure */
+  .rule{border-top:1px solid var(--line)}
+  .band{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .lnk{color:var(--klein);text-decoration:none;border-bottom:1px solid var(--klein)}
+  .lnk:hover{color:#00237d}
+  .project a{color:var(--klein);text-decoration:none;border-bottom:1px solid var(--klein)}
+  .proj{display:grid;grid-template-columns:300px minmax(0,1fr);gap:52px;padding:52px 0;border-top:1px solid var(--line)}
+  .proj:last-of-type{border-bottom:1px solid var(--line)}
+  @media(max-width:820px){.proj{grid-template-columns:minmax(0,1fr);gap:20px;padding:38px 0}}
+  .proj .pname{font-family:var(--serif);font-weight:500;font-size:44px;letter-spacing:-.015em;line-height:1;margin:0}
+  .proj .ptitle{font-weight:650;font-size:17px;letter-spacing:-.01em;margin:12px 0 0}
+  .st{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;padding:4px 11px;margin-top:20px}
+  .st-live{color:var(--teal)} .st-std{color:var(--klein)} .st-soon{color:var(--amber)}
+  .proj .prob{color:var(--muted);margin:0;font-size:16.5px;max-width:44em}
+  .proj .prob strong{color:var(--ink);font-weight:600}
+  .diff{list-style:none;margin:26px 0 0;padding:0}
+  .diff li{padding:16px 0 16px 30px;border-top:1px solid var(--line);color:var(--muted);position:relative;max-width:46em}
+  .diff li::before{content:"—";position:absolute;left:0;color:var(--klein);font-weight:600}
+  .diff li strong{color:var(--ink);font-weight:600}
+  .diff-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:30px 0 0}
+  .ev{display:grid;grid-template-columns:280px 200px minmax(0,1fr);gap:36px;padding:32px 0;border-top:1px solid var(--line);align-items:start}
+  .ev:last-of-type{border-bottom:1px solid var(--line)}
+  @media(max-width:820px){.ev{grid-template-columns:minmax(0,1fr);gap:10px;padding:28px 0}}
+  .ev h3{font-size:19px;letter-spacing:-.015em;margin:0;font-weight:650}
+  .ev .st{margin-top:2px}
+  .ev p{margin:0;color:var(--muted);max-width:42em}
+  .ev p strong{color:var(--ink);font-weight:600}
+  .goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:16px}
+  @media(max-width:720px){.goals{grid-template-columns:minmax(0,1fr)}}
+  .goal{padding:22px 0;border-top:1px solid var(--line)}
+  .goal .gname{font-family:var(--mono);font-size:14.5px;color:var(--klein);letter-spacing:.02em}
+  .goal p{margin:7px 0 0;color:var(--muted);font-size:15px;max-width:34em}
+  .goals-head{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:64px 0 20px}
+
+  /* publications / news rows */
+  .row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:36px;padding:30px 0;border-top:1px solid var(--line)}
+  .row:last-of-type{border-bottom:1px solid var(--line)}
+  @media(max-width:640px){.row{grid-template-columns:minmax(0,1fr);gap:6px}}
+  .row .when{font-family:var(--mono);font-size:13px;color:var(--klein);letter-spacing:.05em;padding-top:3px}
+  .row p{margin:0;color:var(--muted);max-width:44em}
+  .row p strong{color:var(--ink);font-weight:600}
+
+  /* people */
+  .person{display:grid;grid-template-columns:170px minmax(0,1fr);gap:52px;align-items:start}
+  @media(max-width:640px){.person{grid-template-columns:minmax(0,1fr);gap:26px}}
+  .monogram{width:170px;height:210px;background:var(--klein);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:18px;font-family:var(--serif)}
+  .monogram .xz{font-size:56px;line-height:1;font-style:italic}
+  .monogram .cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+  .person h3{font-family:var(--serif);font-weight:500;font-size:40px;letter-spacing:-.015em;margin:0}
+  .person .role{color:var(--klein);font-weight:600;font-size:16px;margin-top:6px}
+  .person p{color:var(--muted);margin:18px 0 0;max-width:38em}
+  .badge{display:inline-flex;align-items:center;gap:9px;margin-top:24px;font-family:var(--mono);font-size:12.5px;border:1px solid var(--line);padding:8px 15px;color:var(--muted);background:#fffdf8}
+  .badge i{width:7px;height:7px;border-radius:50%;background:var(--amber);flex:none}
+
+  /* contact */
+  .contact{border-top:1px solid var(--line)}
+  .mail-row{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:8px}
+  .mail{font-family:var(--serif);font-size:clamp(27px,4.6vw,46px);letter-spacing:-.015em;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--klein);padding-bottom:3px;min-height:44px;display:inline-flex;align-items:center;word-break:break-all}
+  .mail:hover{color:var(--klein)}
+  .copy-btn{font-family:var(--sans);font-size:14.5px;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--ink);padding:12px 20px;cursor:pointer}
+  .copy-btn:hover{border-color:var(--klein);color:var(--klein)}
+
+  footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot{display:flex;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;font-size:14px;color:var(--muted);align-items:center}
+  .foot .brand{color:var(--ink);font-size:15px}
+  .foot nav{display:flex;gap:2px;flex-wrap:wrap}
+  .foot nav a{text-decoration:none;padding:10px 11px;min-height:44px;display:inline-flex;align-items:center}
+  .foot nav a:hover{color:var(--klein)}
+  .foot .mono{font-family:var(--mono);font-size:12px}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="CV Research Lab — home">
+      <span class="sq" aria-hidden="true"></span>CV Research Lab
+      <small>cvresearchlab.co</small>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#projects">Projects</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#challenges">Challenges</a>
+      <a href="#infrastructure">Infrastructure</a>
+      <a href="#people">People</a>
+      <a class="cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <p class="domain">CV Research Lab · Est. 2026</p>
+    <h1>Seeing structure<br>in <em>many views.</em></h1>
+    <p class="hero-sub">Independent research in computer vision and machine learning. <span class="dim">Founded by Xuanpu Zhang.</span></p>
+    <div class="hero-meta">
+      <span><b>Multi-view learning</b></span>
+      <span><b>Domain adaptation</b></span>
+      <span><b>Reliable machine learning</b></span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="#demo">Try the clustering demo</a>
+      <a class="btn btn-ghost" href="#research">Research directions</a>
+    </div>
+
+    <figure class="hero-viz" style="margin-left:0;margin-right:0" aria-label="Schematic: the same samples seen in two views, aligned across views">
+      <div class="viz-head"><span><span class="k">■</span>&nbsp; Cross-view alignment</span><span>View 1 ⟷ View 2 · move your cursor</span></div>
+      <canvas id="heroCanvas" role="img" aria-label="Animated schematic of clustered points in two views connected across views"></canvas>
+      <figcaption class="viz-foot">
+        <span><i style="background:#002fa7"></i>Cluster A</span>
+        <span><i style="background:#c47b12"></i>Cluster B</span>
+        <span><i style="background:#0e7c6b"></i>Cluster C</span>
+        <span class="note">schematic — same samples, two views</span>
+      </figcaption>
+    </figure>
+  </div>
+</div>
+
+<!-- ================= RESEARCH ================= -->
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-label">Research</p>
+      <div>
+        <h2>Three directions, one question: <em>what can we trust?</em></h2>
+        <p class="sec-lede">Models see the world through partial, shifting views. We study how structure is learned across those views, how it transfers when the domain moves, and how to tell a robust conclusion from a lucky one.</p>
+      </div>
+    </div>
+
+    <article class="dir">
+      <div class="num">01</div>
+      <div>
+        <h3>Multi-view Learning</h3>
+        <p class="zh">Unsupervised clustering across complementary views</p>
+        <p class="project"><b>CHASE</b><a href="#projects">see project ↓</a></p>
+      </div>
+      <p>Multi-view learning and unsupervised clustering: how complementary views of the same data — different sensors, features, or modalities — can be fused so the shared structure emerges and view-specific noise falls away. <strong>View weighting, noisy views, and missing views</strong> are first-class concerns, not afterthoughts.</p>
+    </article>
+
+    <article class="dir">
+      <div class="num">02</div>
+      <div>
+        <h3>Domain Adaptation</h3>
+        <p class="zh">Adapting vision–language models without source data</p>
+        <p class="project"><b>KeepCLIP</b><a href="#projects">see project ↓</a></p>
+      </div>
+      <p>Source-free domain adaptation and vision–language models: adapting a model to a new domain <strong>without access to the source data</strong>, and preserving what large pretrained vision–language models already know while they adapt.</p>
+    </article>
+
+    <article class="dir">
+      <div class="num">03</div>
+      <div>
+        <h3>Reliable Machine Learning</h3>
+        <p class="zh">Trustworthy conclusions and experimental reproducibility</p>
+      </div>
+      <p>Trustworthy machine learning and experimental reproducibility. Clustering conclusions are unusually fragile — normalization, cluster count, and missing-view rate can each flip <strong>ACC, NMI, and ARI</strong>. We build robustness audits and claim-to-evidence chains so every conclusion can be traced to the experiments that support it, reproduced from a clean checkout.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="rule" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-label">Research projects</p>
+      <div>
+        <h2>Two active projects, <em>named difficulties.</em></h2>
+        <p class="sec-lede">Each project is listed with the technical problem that makes it hard — not with results we cannot yet show. Papers, code, and project pages will be linked here as they become public; work under double-blind review stays anonymous until then.</p>
+      </div>
+    </div>
+
+    <article class="proj">
+      <div>
+        <h3 class="pname">CHASE</h3>
+        <p class="ptitle">Multi-view clustering</p>
+        <span class="st st-std">Active project</span>
+      </div>
+      <div>
+        <p class="prob">The same samples arrive through several views — different sensors, feature sets, or modalities — and no labels are available. CHASE studies how to fuse those views so the <strong>shared cluster structure</strong> emerges while view-specific noise is discounted, and how to know when the resulting clustering can be trusted.</p>
+        <p class="diff-label">Technical difficulties</p>
+        <ul class="diff">
+          <li><strong>Weighting views without labels.</strong> A view that looks clean and well-separated can still be the misleading one; there is no ground truth at training time to arbitrate between views.</li>
+          <li><strong>Missing and noisy views.</strong> Real data drops views. A method should degrade gracefully as the missing-view rate climbs, not collapse at the first gap.</li>
+          <li><strong>Fragile conclusions.</strong> Normalization, cluster count k, and seed choice can each move ACC, NMI, and ARI enough to reverse a method ranking — so an apparent improvement may be an artifact of conditions.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <h3 class="pname">KeepCLIP</h3>
+        <p class="ptitle">Source-free domain adaptation for vision–language models</p>
+        <span class="st st-std">Active project</span>
+      </div>
+      <div>
+        <p class="prob">A pretrained vision–language model must adapt to a new target domain <strong>without access to the source data</strong> it was trained on, and without target labels. KeepCLIP studies how to adapt while preserving the broad zero-shot knowledge that made the model useful in the first place.</p>
+        <p class="diff-label">Technical difficulties</p>
+        <ul class="diff">
+          <li><strong>Adapting blind.</strong> Only the pretrained model and unlabeled target data are available — no source examples, no labels to check whether adaptation helped or harmed.</li>
+          <li><strong>Pseudo-labels confirm themselves.</strong> When teacher and student share the same errors, their agreement looks like confidence. Distinguishing genuine signal from shared mistakes is the core problem.</li>
+          <li><strong>Preserve versus adapt.</strong> Adapt too little and nothing improves; adapt too much and the model forgets the general knowledge it started with. Choosing the balance without labels is unresolved.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= DEMO ================= -->
+<section class="demo" id="demo">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-label">Interactive demo</p>
+      <div>
+        <h2>Break a clustering result, <em>then fix it.</em></h2>
+        <p class="sec-lede">Drag the sliders. Add noise, drop views, re-weight them — k-means re-runs in your browser on every change and <strong>ACC, NMI, and ARI are computed live</strong> against the known ground truth. Watch a single view collapse where multi-view fusion holds, and vice versa.</p>
+      </div>
+    </div>
+
+    <span class="synthetic">Synthetic demo — not paper results</span>
+
+    <div class="demo-grid">
+      <div>
+        <div class="demo-panel">
+          <div class="viz-head"><span><span class="k">■</span>&nbsp; <span id="canvasTitle">Multi-view fusion</span> · plotted in View 1</span><span>180 samples · k = 3</span></div>
+          <canvas id="demoCanvas" role="img" aria-label="Scatter plot of synthetic samples colored by predicted cluster, shaped by true cluster"></canvas>
+          <div class="legend">
+            <span><span class="sw" style="background:#002fa7"></span>predicted A</span>
+            <span><span class="sw" style="background:#c47b12"></span>predicted B</span>
+            <span><span class="sw" style="background:#0e7c6b"></span>predicted C</span>
+            <span><span class="shape">●</span>true A</span>
+            <span><span class="shape">▲</span>true B</span>
+            <span><span class="shape">■</span>true C</span>
+            <span>hollow = View 2 missing</span>
+          </div>
+        </div>
+
+        <div class="metrics" aria-live="polite">
+          <h3>Live metrics vs. ground truth</h3>
+          <div class="mrow head"><span>Method</span><span style="text-align:right">ACC</span><span style="text-align:right">NMI</span><span style="text-align:right">ARI</span></div>
+          <div class="mrow" id="m-single"><span class="mname">View 1 only</span><span class="mval" data-m="acc">—</span><span class="mval" data-m="nmi">—</span><span class="mval" data-m="ari">—</span></div>
+          <div class="mrow" id="m-fusion"><span class="mname">Multi-view fusion</span><span class="mval" data-m="acc">—</span><span class="mval" data-m="nmi">—</span><span class="mval" data-m="ari">—</span></div>
+          <div class="mrow" id="m-view2"><span class="mname">View 2 only</span><span class="mval" data-m="acc">—</span><span class="mval" data-m="nmi">—</span><span class="mval" data-m="ari">—</span></div>
+          <p class="foot">K-means (k = 3, best of 8 restarts) on standardized features. Fusion concatenates √w·View 1 and √(1−w)·View 2; a missing View 2 is imputed with the view mean. Metrics are computed from scratch in this page — no numbers are hard-coded.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <h3>Conditions</h3>
+
+        <div class="ctl">
+          <label for="weight">View weight <output id="weightOut">w = 0.50</output></label>
+          <p class="hint">How much View 1 counts in the fusion. The rest goes to View 2.</p>
+          <input type="range" id="weight" min="0" max="100" value="50" step="1" />
+        </div>
+
+        <div class="ctl">
+          <label for="noise">Noise level <output id="noiseOut">σ = 0.35</output></label>
+          <p class="hint">Gaussian noise added to both views before clustering.</p>
+          <input type="range" id="noise" min="0" max="150" value="35" step="1" />
+        </div>
+
+        <div class="ctl">
+          <label for="missing">Missing View 2 <output id="missingOut">10%</output></label>
+          <p class="hint">Share of samples whose second view is dropped entirely.</p>
+          <input type="range" id="missing" min="0" max="50" value="10" step="1" />
+        </div>
+
+        <div class="ctl">
+          <label id="modeLabel">Show on plot</label>
+          <div class="seg" role="group" aria-labelledby="modeLabel">
+            <button type="button" data-mode="single" aria-pressed="false">View 1 only</button>
+            <button type="button" data-mode="fusion" aria-pressed="true">Fusion</button>
+            <button type="button" data-mode="view2" aria-pressed="false">View 2 only</button>
+          </div>
+        </div>
+
+        <div class="demo-actions">
+          <button type="button" id="regen">New synthetic data</button>
+          <button type="button" id="reset">Reset conditions</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVIDENCE ================= -->
+<section id="evidence">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-label">Research evidence</p>
+      <div>
+        <h2>Evidence you can check, <em>not claims you must trust.</em></h2>
+        <p class="sec-lede">What is public today, the standard every claim must meet, and what is still forthcoming. Nothing on this page is a paper result unless it says so.</p>
+      </div>
+    </div>
+
+    <div class="ev">
+      <h3>Interactive clustering demo</h3>
+      <div><span class="st st-live">Live on this page</span></div>
+      <p><strong>Synthetic data, labeled as such.</strong> K-means and the ACC / NMI / ARI metrics are computed from scratch in your browser — no numbers are hard-coded. Change the view weight, noise, and missing-view rate and watch conclusions move. <a class="lnk" href="#demo">Try it ↑</a></p>
+    </div>
+
+    <div class="ev">
+      <h3>Claim-to-evidence chains</h3>
+      <div><span class="st st-std">Standard for every claim</span></div>
+      <p>Every conclusion we state maps to the experiments that support it, and each experiment to its <strong>config, data version, log, and the exact metric code</strong> that produced the number. A claim whose chain has a gap is labeled as such, not quietly strengthened.</p>
+    </div>
+
+    <div class="ev">
+      <h3>Clean-checkout reproduction</h3>
+      <div><span class="st st-std">Acceptance standard</span></div>
+      <p>A result counts only if it can be <strong>reproduced from a clean checkout</strong> by following the written protocol — no undocumented steps, no state left over from earlier runs. Discrepancies found this way are logged and investigated, not silently patched.</p>
+    </div>
+
+    <div class="ev">
+      <h3>Public results, ablations &amp; reproduction records</h3>
+      <div><span class="st st-soon">Forthcoming</span></div>
+      <p>Result tables, ablation studies, and reproduction records will be posted here <strong>as the underlying work becomes public</strong>. While work is under double-blind review, its numbers stay off this page — anonymity rules come before marketing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OPEN CHALLENGES ================= -->
+<section class="band" id="challenges">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-label">Open challenges</p>
+      <div>
+        <h2>The hardest problem: <em>knowing when a result is real.</em></h2>
+        <p class="sec-lede"><strong>Autonomous scientific validation for reliable machine learning.</strong> Can an AI agent independently discover failure cases in ML research and design the minimal, decisive experiment that settles a claim? The central difficulty is distinguishing a genuine algorithmic improvement from gains produced by favorable experimental conditions, hyperparameter selection, or errors shared between the models being compared.</p>
+      </div>
+    </div>
+
+    <article class="dir">
+      <div class="num">01</div>
+      <div><h3>Can an agent find the failure case on its own?</h3></div>
+      <p>Reasoning across papers, codebases, and experimental results to generate <strong>falsifiable hypotheses and counterexamples</strong> — the specific condition under which a published conclusion should break — rather than variations that merely confirm it.</p>
+    </article>
+
+    <article class="dir">
+      <div class="num">02</div>
+      <div><h3>What is the smallest decisive experiment?</h3></div>
+      <p>Given a claim and its plausible confounds, design the <strong>minimal experiment that separates them</strong> under a constrained compute budget — and know when no affordable experiment can, so the claim must stay undecided.</p>
+    </article>
+
+    <article class="dir">
+      <div class="num">03</div>
+      <div><h3>When metrics disagree, which conclusion survives?</h3></div>
+      <p>ACC, NMI, and ARI routinely rank clustering methods differently, and each moves with normalization, cluster count, and missing-view rate. A validation method must say <strong>which conclusion is robust</strong> and which is an artifact of the measuring instrument.</p>
+    </article>
+
+    <article class="dir">
+      <div class="num">04</div>
+      <div><h3>How complete is the evidence chain?</h3></div>
+      <p>From claim to experiment to config, data, log, and metric code: auditing that chain end to end, and <strong>flagging unsupported conclusions</strong> before they harden into received wisdom.</p>
+    </article>
+
+    <p class="goals-head">Measurable goals</p>
+    <div class="goals">
+      <div class="goal">
+        <span class="gname">ACC / NMI / ARI variance</span>
+        <p>How much reported metrics move across seeds, normalization choices, and cluster counts — the noise floor any claimed improvement must clear.</p>
+      </div>
+      <div class="goal">
+        <span class="gname">Missing-view degradation · 0–50%</span>
+        <p>Clustering quality as the missing-view rate sweeps from none to half, locating where each method breaks rather than only where it shines.</p>
+      </div>
+      <div class="goal">
+        <span class="gname">Evidence-chain completeness</span>
+        <p>The share of stated claims fully traced to config, data, log, and metric code — with gaps counted, not hidden.</p>
+      </div>
+      <div class="goal">
+        <span class="gname">GPU-hours per decisive experiment</span>
+        <p>The compute cost of settling a claim. A validation method that only works with unlimited budget validates nothing in practice.</p>
+      </div>
+      <div class="goal">
+        <span class="gname">Rebuttal turnaround</span>
+        <p>Time from a critique or counterexample to a checked, evidence-backed response — speed matters only if the check is real.</p>
+      </div>
+      <div class="goal">
+        <span class="gname">Failure modes discovered</span>
+        <p>Previously overlooked conditions under which a method or conclusion fails, found by systematic search rather than luck.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INFRASTRUCTURE ================= -->
+<section id="infrastructure">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-label">Research infrastructure</p>
+      <div>
+        <h2>A small lab, <em>run like an audit trail.</em></h2>
+        <p class="sec-lede">CV Research Lab is an <strong>independent, one-researcher lab</strong> — no institutional affiliation, team, or funding is claimed. Its infrastructure is a workflow: agent-assisted research, strict traceability, and a public surface anyone can inspect.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when">Research loop</div>
+      <p>An <strong>agent-assisted, Codex-heavy loop</strong> for literature review, implementation, experiment design, and adversarial critique. The researcher sets the questions, decides which conclusions the evidence supports, and owns every claim that leaves the lab.</p>
+    </div>
+
+    <div class="row">
+      <div class="when">Traceability</div>
+      <p>Configs, data versions, run logs, and metric code are kept together so any reported number can be traced to <strong>exactly what produced it</strong> — the same claim-to-evidence discipline described under Research Evidence.</p>
+    </div>
+
+    <div class="row">
+      <div class="when">Acceptance test</div>
+      <p>Before a result is treated as real, it must <strong>reproduce from a clean checkout</strong> following the written protocol alone. This is the lab's gate between "it ran once" and "it is a result."</p>
+    </div>
+
+    <div class="row">
+      <div class="when">Constrained compute</div>
+      <p>Experiments are designed for a <strong>limited compute budget</strong> from the start: minimal decisive tests over exhaustive sweeps, with cost measured in GPU-hours. Constraints are treated as a research condition, not an embarrassment.</p>
+    </div>
+
+    <div class="row">
+      <div class="when">Public surface</div>
+      <p>This site at <strong>cvresearchlab.co</strong>, the research email <a class="lnk" href="mailto:xuanpu@cvresearchlab.co">xuanpu@cvresearchlab.co</a>, and the in-browser demo above — whose metric code anyone can read in the page source and check against the numbers it shows.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PUBLICATIONS ================= -->
+<section id="publications">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-label">Publications</p>
+      <div>
+        <h2>Papers, code, <em>and project pages.</em></h2>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Forthcoming</div>
+      <p><strong>Publications and code will be listed here as they become public.</strong> Work currently under double-blind review is not listed, in keeping with venue anonymity rules.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PEOPLE ================= -->
+<section id="people" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-label">People</p>
+      <div><h2>The researcher <em>behind the lab.</em></h2></div>
+    </div>
+    <article class="person">
+      <div class="monogram" aria-hidden="true">
+        <span class="xz">XZ</span>
+        <span class="cap">CV Research Lab</span>
+      </div>
+      <div>
+        <h3>Xuanpu Zhang</h3>
+        <p class="role">Founder &amp; Researcher</p>
+        <p>Xuanpu founded CV Research Lab to pursue independent research in computer vision and machine learning, with a focus on multi-view learning, source-free domain adaptation with vision–language models, and the reliability of experimental conclusions — how view weighting, missing views, normalization, and cluster count move ACC, NMI, and ARI, and how to audit those claims end to end.</p>
+        <span class="badge"><i></i>First author of a CVPR submission</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= NEWS ================= -->
+<section id="news" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-label">News</p>
+      <div><h2>Lab <em>notes.</em></h2></div>
+    </div>
+    <div class="row">
+      <div class="when">2026</div>
+      <p><strong>CV Research Lab website and research email launched</strong> at cvresearchlab.co.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:36px">
+      <p class="sec-label">Contact</p>
+      <div>
+        <h2>Talk to <em>the lab.</em></h2>
+        <p class="sec-lede">Questions about multi-view learning, domain adaptation, or conclusion auditing — write to us.</p>
+      </div>
+    </div>
+    <div class="mail-row">
+      <a class="mail" href="mailto:xuanpu@cvresearchlab.co">xuanpu@cvresearchlab.co</a>
+      <button class="copy-btn" id="copyBtn" type="button">Copy email</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top"><span class="sq" aria-hidden="true"></span>CV Research Lab</a>
+    <nav aria-label="Footer">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#demo">Demo</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#challenges">Challenges</a>
+      <a href="#infrastructure">Infrastructure</a>
+      <a href="#publications">Publications</a>
+      <a href="#people">People</a>
+      <a href="#news">News</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span class="mono">CV Research Lab · Independent research lab · cvresearchlab.co</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var COLORS = ["#002fa7", "#c47b12", "#0e7c6b"];
+
+  /* ---------- seeded RNG ---------- */
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+  function gauss(rng){var u=0,v=0;while(!u)u=rng();while(!v)v=rng();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+
+  /* ================= HERO: cross-view alignment ================= */
+  (function(){
+    var canvas=document.getElementById("heroCanvas"),ctx=canvas.getContext("2d");
+    var W=0,H=0,mouse={x:-9999,y:-9999},pts=[];
+    var rng=mulberry32(20261223);
+    var C1=[{x:.30,y:.34},{x:.72,y:.28},{x:.52,y:.76}];   /* view 1 centers (unit) */
+    var C2=[{x:.68,y:.72},{x:.26,y:.66},{x:.48,y:.24}];   /* view 2 centers (unit) */
+    for(var c=0;c<3;c++)for(var i=0;i<42;i++){
+      var a=rng()*Math.PI*2,r=Math.pow(rng(),.55);
+      var a2=rng()*Math.PI*2,r2=Math.pow(rng(),.55);
+      pts.push({c:c,ox:Math.cos(a)*r,oy:Math.sin(a)*r*.8,px:Math.cos(a2)*r2,py:Math.sin(a2)*r2*.8,
+        ph:rng()*Math.PI*2,sp:.3+rng()*.6,rad:1.7+rng()*2.4,link:(i%6===0)});
+    }
+    function resize(){
+      var rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+      W=rect.width;H=rect.height;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    function frame(rect,centers,spread,t,label){
+      ctx.strokeStyle="#ddd5c4";ctx.lineWidth=1;
+      ctx.strokeRect(rect.x,rect.y,rect.w,rect.h);
+      ctx.fillStyle="#8d887d";ctx.font="11px 'IBM Plex Mono',monospace";
+      ctx.fillText(label,rect.x+12,rect.y+20);
+      centers.forEach(function(cn,i){
+        ctx.strokeStyle=COLORS[i]+"55";ctx.setLineDash([3,5]);
+        ctx.beginPath();ctx.ellipse(rect.x+cn.x*rect.w,rect.y+cn.y*rect.h,spread*1.05,spread*.88,i*.5,0,Math.PI*2);ctx.stroke();
+        ctx.setLineDash([]);
+      });
+    }
+    function pos(p,rect,centers,spread,t,view){
+      var cn=centers[p.c];
+      var ox=view===1?p.ox:p.px, oy=view===1?p.oy:p.py;
+      var drift=reduced?0:4;
+      var x=rect.x+cn.x*rect.w+ox*spread+Math.sin(t*.0006*p.sp+p.ph)*drift;
+      var y=rect.y+cn.y*rect.h+oy*spread+Math.cos(t*.0005*p.sp+p.ph)*drift;
+      var dx=x-mouse.x,dy=y-mouse.y,d2=dx*dx+dy*dy;
+      if(d2<10000&&d2>.01){var d=Math.sqrt(d2),push=(100-d)/100*18;x+=dx/d*push;y+=dy/d*push;}
+      return{x:x,y:y};
+    }
+    function draw(t){
+      ctx.clearRect(0,0,W,H);
+      var gap=Math.min(56,W*.06),pw=(W-gap)/2,ph=H-8;
+      var r1={x:0,y:4,w:pw,h:ph},r2={x:pw+gap,y:4,w:pw,h:ph};
+      var spread=Math.min(pw,ph)*.20;
+      frame(r1,C1,spread,t,"VIEW 1");frame(r2,C2,spread,t,"VIEW 2");
+      /* alignment links for a subset */
+      pts.forEach(function(p){
+        if(!p.link)return;
+        var a=pos(p,r1,C1,spread,t,1),b=pos(p,r2,C2,spread,t,2);
+        ctx.strokeStyle=COLORS[p.c]+"40";ctx.lineWidth=1;
+        ctx.beginPath();ctx.moveTo(a.x,a.y);
+        ctx.bezierCurveTo(a.x+gap*.9,a.y,b.x-gap*.9,b.y,b.x,b.y);ctx.stroke();
+      });
+      pts.forEach(function(p){
+        [1,2].forEach(function(v){
+          var q=v===1?pos(p,r1,C1,spread,t,1):pos(p,r2,C2,spread,t,2);
+          ctx.fillStyle=COLORS[p.c];ctx.globalAlpha=.9;
+          ctx.beginPath();ctx.arc(q.x,q.y,p.rad,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+        });
+      });
+      if(!reduced)requestAnimationFrame(draw);
+    }
+    canvas.addEventListener("pointermove",function(e){var r=canvas.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
+    canvas.addEventListener("pointerleave",function(){mouse.x=mouse.y=-9999;});
+    resize();requestAnimationFrame(draw);
+    var rT;window.addEventListener("resize",function(){clearTimeout(rT);rT=setTimeout(function(){resize();if(reduced)draw(0);},120);});
+  })();
+
+  /* ================= DEMO: synthetic multi-view clustering ================= */
+  var N=180,K=3,seed=987654321,data=null;
+  var V1C=[[-1.65,-1.05],[1.75,-0.85],[0.05,1.75]];
+  var V2C=[[1.55,1.25],[-1.65,0.95],[0.15,-1.85]];
+
+  function genData(){
+    var rng=mulberry32(seed);data=[];
+    for(var i=0;i<N;i++){
+      var c=i%K;
+      data.push({
+        truth:c,
+        v1:[V1C[c][0]+gauss(rng)*.72, V1C[c][1]+gauss(rng)*.72],
+        v2:[V2C[c][0]+gauss(rng)*.85, V2C[c][1]+gauss(rng)*.85],
+        n1:[gauss(rng),gauss(rng)], n2:[gauss(rng),gauss(rng)],
+        missScore:rng()
+      });
+    }
+    /* shuffle so index order carries no label information */
+    for(var j=N-1;j>0;j--){var k=Math.floor(rng()*(j+1));var tmp=data[j];data[j]=data[k];data[k]=tmp;}
+  }
+
+  function standardize(mat){
+    var d=mat[0].length,mean=[],sd=[],i,j;
+    for(j=0;j<d;j++){var s=0;for(i=0;i<mat.length;i++)s+=mat[i][j];mean[j]=s/mat.length;}
+    for(j=0;j<d;j++){var q=0;for(i=0;i<mat.length;i++)q+=(mat[i][j]-mean[j])*(mat[i][j]-mean[j]);sd[j]=Math.sqrt(q/mat.length)||1;}
+    return mat.map(function(row){return row.map(function(x,j){return (x-mean[j])/sd[j];});});
+  }
+
+  function kmeans(X,rng){
+    var n=X.length,d=X[0].length,best=null;
+    for(var restart=0;restart<8;restart++){
+      /* k-means++ seeding */
+      var centers=[X[Math.floor(rng()*n)].slice()];
+      while(centers.length<K){
+        var dists=X.map(function(x){
+          var m=Infinity;centers.forEach(function(c){var s=0;for(var j=0;j<d;j++)s+=(x[j]-c[j])*(x[j]-c[j]);if(s<m)m=s;});return m;
+        });
+        var total=dists.reduce(function(a,b){return a+b;},0),pick=rng()*total,idx=0;
+        while(idx<n-1&&pick>dists[idx]){pick-=dists[idx];idx++;}
+        centers.push(X[idx].slice());
+      }
+      var labels=new Array(n).fill(0);
+      for(var iter=0;iter<100;iter++){
+        var changed=false;
+        for(var i=0;i<n;i++){
+          var bi=0,bd=Infinity;
+          for(var c=0;c<K;c++){var s2=0;for(var j2=0;j2<d;j2++)s2+=(X[i][j2]-centers[c][j2])*(X[i][j2]-centers[c][j2]);if(s2<bd){bd=s2;bi=c;}}
+          if(labels[i]!==bi){labels[i]=bi;changed=true;}
+        }
+        var sums=centers.map(function(){return new Array(d).fill(0);}),counts=new Array(K).fill(0);
+        for(var i2=0;i2<n;i2++){counts[labels[i2]]++;for(var j3=0;j3<d;j3++)sums[labels[i2]][j3]+=X[i2][j3];}
+        for(var c2=0;c2<K;c2++)if(counts[c2]>0)for(var j4=0;j4<d;j4++)centers[c2][j4]=sums[c2][j4]/counts[c2];
+        if(!changed)break;
+      }
+      var inertia=0;
+      for(var i3=0;i3<n;i3++)for(var j5=0;j5<d;j5++)inertia+=(X[i3][j5]-centers[labels[i3]][j5])*(X[i3][j5]-centers[labels[i3]][j5]);
+      if(!best||inertia<best.inertia)best={labels:labels.slice(),inertia:inertia};
+    }
+    return best.labels;
+  }
+
+  function contingency(truth,pred){
+    var M=[];for(var i=0;i<K;i++){M.push(new Array(K).fill(0));}
+    for(var n=0;n<truth.length;n++)M[truth[n]][pred[n]]++;
+    return M;
+  }
+  function acc(truth,pred){
+    var M=contingency(truth,pred),perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]],best=0;
+    perms.forEach(function(p){var s=0;for(var i=0;i<K;i++)s+=M[i][p[i]];if(s>best)best=s;});
+    return best/truth.length;
+  }
+  function nmi(truth,pred){
+    var M=contingency(truth,pred),n=truth.length,rows=[0,0,0],cols=[0,0,0],i,j;
+    for(i=0;i<K;i++)for(j=0;j<K;j++){rows[i]+=M[i][j];cols[j]+=M[i][j];}
+    var mi=0,ht=0,hp=0;
+    for(i=0;i<K;i++)if(rows[i])ht-=(rows[i]/n)*Math.log(rows[i]/n);
+    for(j=0;j<K;j++)if(cols[j])hp-=(cols[j]/n)*Math.log(cols[j]/n);
+    for(i=0;i<K;i++)for(j=0;j<K;j++)if(M[i][j])mi+=(M[i][j]/n)*Math.log((M[i][j]*n)/(rows[i]*cols[j]));
+    return (ht+hp)===0?1:(2*mi)/(ht+hp);
+  }
+  function ari(truth,pred){
+    var M=contingency(truth,pred),n=truth.length,rows=[0,0,0],cols=[0,0,0],i,j;
+    var comb=function(x){return x*(x-1)/2;};
+    var sumIJ=0,sumR=0,sumC=0;
+    for(i=0;i<K;i++)for(j=0;j<K;j++){rows[i]+=M[i][j];cols[j]+=M[i][j];sumIJ+=comb(M[i][j]);}
+    for(i=0;i<K;i++)sumR+=comb(rows[i]);
+    for(j=0;j<K;j++)sumC+=comb(cols[j]);
+    var expected=sumR*sumC/comb(n),maxIdx=(sumR+sumC)/2;
+    return maxIdx===expected?1:(sumIJ-expected)/(maxIdx-expected);
+  }
+
+  var els={
+    weight:document.getElementById("weight"),noise:document.getElementById("noise"),missing:document.getElementById("missing"),
+    weightOut:document.getElementById("weightOut"),noiseOut:document.getElementById("noiseOut"),missingOut:document.getElementById("missingOut"),
+    canvas:document.getElementById("demoCanvas"),title:document.getElementById("canvasTitle")
+  };
+  var mode="fusion";
+  var MODE_NAMES={single:"View 1 only",fusion:"Multi-view fusion",view2:"View 2 only"};
+
+  function runDemo(){
+    var w=+els.weight.value/100, sigma=+els.noise.value/100, miss=+els.missing.value/100;
+    els.weightOut.textContent="w = "+w.toFixed(2);
+    els.noiseOut.textContent="σ = "+sigma.toFixed(2);
+    els.missingOut.textContent=els.missing.value+"%";
+
+    var raw1=data.map(function(p){return[p.v1[0]+p.n1[0]*sigma,p.v1[1]+p.n1[1]*sigma];});
+    var raw2=data.map(function(p){return[p.v2[0]+p.n2[0]*sigma,p.v2[1]+p.n2[1]*sigma];});
+    var X1=standardize(raw1),X2=standardize(raw2);
+    var isMissing=data.map(function(p){return p.missScore<miss;});
+    var sw1=Math.sqrt(w),sw2=Math.sqrt(1-w);
+    var XF=data.map(function(p,i){
+      var a=X1[i],b=isMissing[i]?[0,0]:X2[i]; /* missing view imputed with view mean (0 after standardization) */
+      return[a[0]*sw1,a[1]*sw1,b[0]*sw2,b[1]*sw2];
+    });
+    var truth=data.map(function(p){return p.truth;});
+    var results={
+      single:kmeans(X1,mulberry32(seed^0x1111)),
+      fusion:kmeans(XF,mulberry32(seed^0x2222)),
+      view2:kmeans(X2,mulberry32(seed^0x3333))
+    };
+    ["single","fusion","view2"].forEach(function(m){
+      var row=document.getElementById("m-"+m);
+      row.classList.toggle("active",m===mode);
+      row.querySelector('[data-m="acc"]').textContent=acc(truth,results[m]).toFixed(3);
+      row.querySelector('[data-m="nmi"]').textContent=nmi(truth,results[m]).toFixed(3);
+      row.querySelector('[data-m="ari"]').textContent=ari(truth,results[m]).toFixed(3);
+    });
+    els.title.textContent=MODE_NAMES[mode];
+    drawDemo(raw1,results[mode],isMissing);
+  }
+
+  function drawDemo(raw1,pred,isMissing){
+    var canvas=els.canvas,ctx=canvas.getContext("2d");
+    var rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+    var W=rect.width,H=rect.height;
+    canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,W,H);
+    var pad=34,range=4.6;
+    var sx=function(x){return pad+(x+range)/(2*range)*(W-2*pad);};
+    var sy=function(y){return H-pad-(y+range)/(2*range)*(H-2*pad);};
+    /* grid */
+    ctx.strokeStyle="#ece5d5";ctx.lineWidth=1;
+    for(var g=-4;g<=4;g+=2){
+      ctx.beginPath();ctx.moveTo(sx(g),pad-12);ctx.lineTo(sx(g),H-pad+12);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(pad-12,sy(g));ctx.lineTo(W-pad+12,sy(g));ctx.stroke();
+    }
+    ctx.strokeStyle="#d8d0bd";
+    ctx.beginPath();ctx.moveTo(sx(0),pad-12);ctx.lineTo(sx(0),H-pad+12);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(pad-12,sy(0));ctx.lineTo(W-pad+12,sy(0));ctx.stroke();
+    ctx.fillStyle="#8d887d";ctx.font="11px 'IBM Plex Mono',monospace";
+    ctx.fillText("VIEW 1 · x₁",W-pad-74,H-10);
+    ctx.save();ctx.translate(13,pad+64);ctx.rotate(-Math.PI/2);ctx.fillText("VIEW 1 · x₂",0,0);ctx.restore();
+
+    data.forEach(function(p,i){
+      var x=sx(raw1[i][0]),y=sy(raw1[i][1]),r=5.2,col=COLORS[pred[i]];
+      ctx.beginPath();
+      if(p.truth===0){ctx.arc(x,y,r,0,Math.PI*2);}
+      else if(p.truth===1){ctx.moveTo(x,y-r-1);ctx.lineTo(x+r+1,y+r);ctx.lineTo(x-r-1,y+r);ctx.closePath();}
+      else{ctx.rect(x-r,y-r,2*r,2*r);}
+      if(isMissing[i]){
+        ctx.strokeStyle=col;ctx.lineWidth=2;ctx.stroke();
+        ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,1.6,0,Math.PI*2);ctx.fill();
+      }else{
+        ctx.fillStyle=col;ctx.globalAlpha=.88;ctx.fill();ctx.globalAlpha=1;
+        ctx.strokeStyle="rgba(255,253,248,.85)";ctx.lineWidth=1;ctx.stroke();
+      }
+    });
+  }
+
+  [els.weight,els.noise,els.missing].forEach(function(el){el.addEventListener("input",runDemo);});
+  document.querySelectorAll(".seg button").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      mode=btn.dataset.mode;
+      document.querySelectorAll(".seg button").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
+      runDemo();
+    });
+  });
+  document.getElementById("regen").addEventListener("click",function(){
+    seed=(seed*1103515245+12345)%2147483647;genData();runDemo();
+  });
+  document.getElementById("reset").addEventListener("click",function(){
+    els.weight.value=50;els.noise.value=35;els.missing.value=10;runDemo();
+  });
+  var dT;window.addEventListener("resize",function(){clearTimeout(dT);dT=setTimeout(runDemo,150);});
+  genData();runDemo();
+
+  /* ---------- Copy email ---------- */
+  var copyBtn=document.getElementById("copyBtn");
+  copyBtn.addEventListener("click",function(){
+    var email="xuanpu@cvresearchlab.co";
+    function done(){copyBtn.textContent="Copied ✓";setTimeout(function(){copyBtn.textContent="Copy email";},2000);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done,function(){copyBtn.textContent=email;});
+    }else{
+      var ta=document.createElement("textarea");ta.value=email;document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done();}catch(e){copyBtn.textContent=email;}
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
